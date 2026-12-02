@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="508" viewBox="0 0 838 508" role="img" aria-label="Fluxo do export: lê o próprio arquivo, grava os TOKEN_* e tira os blocos de administração da Lite."><title>Fluxo do export: lê o próprio arquivo, grava os TOKEN_* e tira os blocos de administração da Lite.</title><rect width="838" height="508" rx="12" fill="#ffffff"/>
+<rect x="16" y="76" width="141" height="56" rx="8" fill="#eeece6"/>
+<g transform="translate(40.7 86) scale(0.6667)" fill="none" stroke="#1a1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1a1917"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></g>
+<text x="62.7" y="99" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">Exportar</text>
+<text x="86.5" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">clique do admin</text>
+<path d="M157 104 L189 104" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="189 104 183 100.5 183 107.5" fill="#6b6a66"/>
+<rect x="189" y="76" width="183" height="56" rx="8" fill="#eeece6"/>
+<text x="204.9" y="99" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">pristinePromise</text>
+<text x="280.5" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">lida ao abrir</text>
+<path d="M372 104 L404 104" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="404 104 398 100.5 398 107.5" fill="#6b6a66"/>
+<polygon points="452,68 500,104 452,140 404,104" fill="#eeece6"/>
+<text x="452" y="109" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="600" fill="#1a1917" text-anchor="middle">fetch</text>
+<text x="452" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">lê o próprio arquivo?</text>
+<rect x="588" y="30" width="160" height="56" rx="8" fill="#eeece6"/>
+<text x="611.7" y="53" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">HTML original</text>
+<text x="668" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">igual ao arquivo</text>
+<rect x="588" y="122" width="160" height="56" rx="8" fill="#eeece6"/>
+<text x="622.6" y="145" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">outerHTML</text>
+<text x="668" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">sem a classe dark</text>
+<path d="M500 104 L532 104 L532 58 L588 58" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="588 58 582 54.5 582 61.5" fill="#6b6a66"/>
+<text x="558" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">sim (http)</text>
+<path d="M532 104 L532 150 L588 150" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polygon points="588 150 582 146.5 582 153.5" fill="#6b6a66"/>
+<text x="524" y="166" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="end">não (file://)</text>
+<path d="M748 58 L778 58 L778 104" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M748 150 L778 150 L778 104" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M778 104 L778 224 L94.5 224 L94.5 316" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="94.5 316 91 310 98 310" fill="#6b6a66"/>
+<rect x="16" y="316" width="157" height="56" rx="8" fill="#eeece6"/>
+<text x="34" y="339" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">toJsString()</text>
+<text x="94.5" y="360" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">grava os TOKEN_*</text>
+<path d="M173 344 L205 344" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="205 344 199 340.5 199 347.5" fill="#6b6a66"/>
+<polygon points="251,310 297,344 251,378 205,344" fill="#eeece6"/>
+<text x="251" y="349" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#1a1917" text-anchor="middle">perfil</text>
+<text x="251" y="298" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">qual cópia?</text>
+<rect x="339" y="270" width="179" height="56" rx="8" fill="#eeece6"/>
+<g transform="translate(360.3 280) scale(0.6667)" fill="none" stroke="#1a1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1a1917"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text x="382.3" y="293" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">Administrador</text>
+<text x="428.5" y="314" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">igual ao Motor</text>
+<rect x="339" y="362" width="179" height="56" rx="8" fill="#eeece6"/>
+<g transform="translate(402.5 372) scale(0.6667)" fill="none" stroke="#1a1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1a1917"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g>
+<text x="424.5" y="385" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1a1917" text-anchor="start">Lite</text>
+<text x="428.5" y="406" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#6b6a66" text-anchor="middle">tira ENGINE e ADMIN</text>
+<path d="M297 344 L317 344 L317 298 L339 298" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="339 298 333 294.5 333 301.5" fill="#6b6a66"/>
+<path d="M317 344 L317 390 L339 390" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="339 390 333 386.5 333 393.5" fill="#6b6a66"/>
+<path d="M518 298 L548 298 L548 344" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M518 390 L548 390 L548 344" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548 344 L580 344" fill="none" stroke="#6b6a66" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="580 344 574 340.5 574 347.5" fill="#6b6a66"/>
+<rect x="580" y="316" width="158" height="56" rx="8" fill="#666666"/>
+<g transform="translate(607.9 326) scale(0.6667)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#ffffff"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></g>
+<text x="629.9" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffffff" text-anchor="start">Download</text>
+<text x="659" y="360" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#ffffff" text-anchor="middle">nome, perfil e hora</text>
+</svg>

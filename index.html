@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Workpad Engine</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="refresh" content="0; url=workpad-engine.html">
+<link rel="canonical" href="workpad-engine.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSI2NCA2NCAzODQgMzg0IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIyODQiIHkxPSIyODQiIHgyPSIzNzYiIHkyPSIzNzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNWE4MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmQ4MmIiLz48L2xpbmVhckdyYWRpZW50PjxzdHlsZT4uY2l7ZmlsbDojMDAwMDAwfUBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXsuY2l7ZmlsbDojZmZmZmZmfX08L3N0eWxlPjwvZGVmcz48cmVjdCB4PSIxMzYiIHk9IjEzNiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkyIiByeD0iMjgiIGNsYXNzPSJjaSIvPjxyZWN0IHg9IjI4NCIgeT0iMTM2IiB3aWR0aD0iOTIiIGhlaWdodD0iOTIiIHJ4PSIyOCIgY2xhc3M9ImNpIi8+PHJlY3QgeD0iMTM2IiB5PSIyODQiIHdpZHRoPSI5MiIgaGVpZ2h0PSI5MiIgcng9IjI4IiBjbGFzcz0iY2kiLz48Y2lyY2xlIGN4PSIzMzAiIGN5PSIzMzAiIHI9IjQ2IiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+">
+<style>
+  :root {
+    --color-background: #fdfdfc;
+    --color-foreground: #1a1917;
+    --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --delay-fallback-link: 5s;
+  }
+
+  html.dark {
+    --color-background: #121212;
+    --color-foreground: #e4e4e4;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-background);
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-sans);
+  }
+
+  /* The link shows only if the redirect did not happen: hidden for 5 s, then it appears at once, without motion */
+  a {
+    color: var(--color-foreground);
+    visibility: hidden;
+    animation: show-fallback-link 0s linear var(--delay-fallback-link) forwards;
+  }
+
+  @keyframes show-fallback-link {
+    to { visibility: visible; }
+  }
+</style>
+</head>
+<body>
+<script>try { const _t = localStorage.getItem('theme'); if (_t === 'dark' || (!_t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) { }</script>
+<a href="workpad-engine.html">Abrir o Workpad Engine</a>
+</body>
+</html>
