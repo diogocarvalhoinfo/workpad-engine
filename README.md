@@ -430,7 +430,7 @@ cadeia: Administração
 fila: Exportação
   Admin | mantém o admin | ícone=shield-check
   Lite | sem o admin | ícone=user
-  Quine | autocópia | ícone=copy-plus | destaque
+  Quine | autocópia | ícone=copy-plus
 liga: TOKEN_* -> Quine
 -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-components-dark.svg"><img src="docs/images/architecture-components.svg" alt="Componentes: a verificação, o envio de password, os atalhos e o ticket usam a rede da organização; o Visual Builder edita os TOKEN_* do export."></picture>
@@ -439,17 +439,17 @@ liga: TOKEN_* -> Quine
 
 <!-- diagrama: forma=fluxo; saida=docs/images/architecture-export.svg; cor=#666666
 passo: Exportar | clique do admin | ícone=upload
-passo: `pristinePromise` | lida ao abrir
+passo: `pristinePromise` | ao abrir o arquivo
 decisão: `fetch` | lê o próprio arquivo?
-  sim (http): HTML original | igual ao arquivo
-  não (file://): `outerHTML` | sem a classe dark | tracejado
-passo: `toJsString()` | grava os TOKEN_*
+  sim: HTML original | limpo
+  não (file://): `outerHTML` | a página aberta | tracejado
+passo: `toJsString()` | troca os TOKEN_*
 decisão: perfil | qual cópia?
-  Administrador | igual ao Motor | ícone=shield-check
-  Lite | tira ENGINE e ADMIN | ícone=user
-fim: Download | nome, perfil e hora | ícone=download
+  Export Admin | mantém ADMIN_* | ícone=shield-check
+  Export Lite | remove ADMIN_* | ícone=user
+fim: Download | `workpad-engine.html` | ícone=download
 -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-export-dark.svg"><img src="docs/images/architecture-export.svg" alt="Fluxo do export: lê o próprio arquivo, grava os TOKEN_* e tira os blocos de administração da Lite."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-export-dark.svg"><img src="docs/images/architecture-export.svg" alt="Fluxo do export: lê o próprio arquivo, troca os TOKEN_* e tira os blocos de administração da Lite."></picture>
 
 Veja também: [`AGENTS.md`](AGENTS.md), seções "Regras" e "Fechar uma versão".
 
