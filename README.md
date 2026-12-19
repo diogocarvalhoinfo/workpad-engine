@@ -131,7 +131,7 @@ Sem endereço no "Link do portal", o globo do card não faz nada.
 <details>
 <summary>O menu do clique direito</summary>
 
-O clique direito em um atalho abre "Visualizar", também na "Lite": o texto, o endereço ou o caminho do atalho, para ler e copiar. No modo administrador, o menu tem ainda "Editar conteúdo", "Tipo", "Renomear", "Duplicar" e "Eliminar", que apaga na hora. O F2 também renomeia o atalho. No modo administrador, o clique em um atalho faz o mesmo que fora dele, e o clique no lugar vazio cria um atalho. No lugar vazio e na área livre do card, o menu tem "Adicionar atalho", e no título de um card, "Renomear". Fora dos atalhos, o clique direito não abre menu, a não ser em um campo de texto; o Shift + clique direito abre o do navegador.
+O clique direito em um atalho abre "Visualizar", também na "Lite": o texto, o endereço ou o caminho do atalho, para ler e copiar. No modo administrador, o menu tem ainda "Editar conteúdo", "Tipo", "Trocar ícone", "Renomear", "Duplicar" e "Eliminar", que apaga na hora. "Trocar ícone" dá 16 ícones, para qualquer tipo, e "Padrão do tipo" volta ao ícone do tipo. O F2 também renomeia o atalho. No modo administrador, o clique em um atalho faz o mesmo que fora dele, e o clique no lugar vazio cria um atalho. No lugar vazio e na área livre do card, o menu tem "Adicionar atalho", e no título de um card, "Renomear". Fora dos atalhos, o clique direito não abre menu, a não ser em um campo de texto; o Shift + clique direito abre o do navegador.
 
 </details>
 

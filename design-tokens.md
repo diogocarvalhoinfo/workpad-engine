@@ -239,7 +239,7 @@ Os 5 tokens repetem-se para cada atalho, de `N` = 1 a 70, e são editados ao cli
 | `TOKEN_APP_N_NAME` | `string` | O nome embaixo do ícone; `'Vazio'` nos lugares livres |
 | `TOKEN_APP_N_LINK` | `string` | O endereço, o caminho de rede ou o texto a copiar; um caminho `\\servidor` leva as barras escapadas |
 | `TOKEN_APP_N_TYPE` | `string` | O que o clique faz: `'link'`, `'copiar'`, `'nova_sessao'`, `'modal_texto'` ou `'vazio'` |
-| `TOKEN_APP_N_ICON` | `string` | O ícone: `ICON_GLOBE`, `ICON_LINK`, `ICON_COPY`, `ICON_MODAL` ou um SVG |
+| `TOKEN_APP_N_ICON` | `string` | O ícone: a constante de um dos 16 do `APP_ICONS` (como `ICON_FOLDER`), a do tipo (`ICON_LINK`, `ICON_COPY`, `ICON_MODAL`) ou a do lugar vazio (`ICON_EMPTY`) |
 | `TOKEN_APP_N_MODAL_TEXT` | `string` | O texto formatado do tipo `'modal_texto'`, em Base64 |
 
 | Tipo | O que o clique faz |

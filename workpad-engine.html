@@ -2091,6 +2091,56 @@
     background: var(--color-border);
   }
 
+  /* Trocar ícone: a grid of 16 icons, 6 per row, in the grey of the icons of the menu; the chosen one in the colour of the
+     text, with the ring of the chosen colour, 2 px set 2 px apart, as in the capture-engine (D-0046) */
+  .ctx-menu.ctx-icons {
+    width: 292px;
+  }
+
+  .ctx-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: calc(var(--spacing) * 1.5);
+    padding: calc(var(--spacing) * 1);
+  }
+
+  .ctx-pick {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-muted-foreground);
+    cursor: pointer;
+  }
+
+  .ctx-pick-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ctx-pick:hover,
+  .ctx-pick:focus-visible {
+    background: var(--color-background);
+  }
+
+  .ctx-pick:focus-visible:not([aria-checked="true"]) {
+    outline: none;
+  }
+
+  .ctx-pick[aria-checked="true"] {
+    color: var(--color-foreground);
+    outline: var(--focus-width) solid var(--color-foreground);
+    outline-offset: var(--focus-offset);
+  }
+
   /* Renomear in place: a field wider than the shortcut, centred on it and over the names beside it (D-0045) */
   #app-grid input.app-rename {
     position: relative;
@@ -2969,42 +3019,89 @@
   const ICON_LINK = '<svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
   const ICON_COPY = '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
   const ICON_MODAL = '<svg viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
-  const ICON_GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+  const ICON_GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
+  const ICON_CHAIN = '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  const ICON_APP_WINDOW = '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>';
+  const ICON_BOOK_OPEN = '<svg viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>';
+  const ICON_MAIL = '<svg viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>';
+  const ICON_CALENDAR = '<svg viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>';
+  const ICON_CHART_COLUMN = '<svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>';
+  const ICON_USERS = '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>';
+  const ICON_FOLDER = '<svg viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>';
+  const ICON_SERVER = '<svg viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>';
+  const ICON_PRINTER = '<svg viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>';
+  const ICON_ARCHIVE = '<svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>';
+  const ICON_LIST_CHECKS = '<svg viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>';
+  const ICON_TERMINAL = '<svg viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>';
+  const ICON_WRENCH = '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>';
+
+  // The icons a shortcut can take in "Trocar ícone", any of them for any type: the key of the Lucide, the label and the
+  // constant the export writes in the TOKEN_APP_n_ICON (D-0046). Documento is the drawing of the default of Texto
+  const APP_ICONS = {
+    'globe': ['Site, portal', ICON_GLOBE, 'ICON_GLOBE'],
+    'link': ['Link', ICON_CHAIN, 'ICON_CHAIN'],
+    'app-window': ['Sistema', ICON_APP_WINDOW, 'ICON_APP_WINDOW'],
+    'book-open': ['Wiki, manual', ICON_BOOK_OPEN, 'ICON_BOOK_OPEN'],
+    'mail': ['E-mail', ICON_MAIL, 'ICON_MAIL'],
+    'calendar': ['Agenda', ICON_CALENDAR, 'ICON_CALENDAR'],
+    'chart-column': ['Relatórios', ICON_CHART_COLUMN, 'ICON_CHART_COLUMN'],
+    'users': ['Equipe', ICON_USERS, 'ICON_USERS'],
+    'folder': ['Pasta', ICON_FOLDER, 'ICON_FOLDER'],
+    'server': ['Servidor', ICON_SERVER, 'ICON_SERVER'],
+    'printer': ['Impressora', ICON_PRINTER, 'ICON_PRINTER'],
+    'archive': ['Arquivo morto', ICON_ARCHIVE, 'ICON_ARCHIVE'],
+    'file-text': ['Documento', ICON_MODAL, 'ICON_MODAL'],
+    'list-checks': ['Procedimento', ICON_LIST_CHECKS, 'ICON_LIST_CHECKS'],
+    'terminal': ['Script', ICON_TERMINAL, 'ICON_TERMINAL'],
+    'wrench': ['Manutenção', ICON_WRENCH, 'ICON_WRENCH']
+  };
+  const ICON_EMPTY = '<svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></svg>';
+  const ICON_SESSION = '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+  // The icon of a type, and the icon of a shortcut: the chosen one, or the one of its type
+  function typeIcon(type) {
+    if (type === 'link') return ICON_LINK;
+    if (type === 'copiar') return ICON_COPY;
+    if (type === 'modal_texto') return ICON_MODAL;
+    return type === 'vazio' ? ICON_EMPTY : ICON_SESSION;
+  }
+  function appIcon(app) {
+    return app.iconKey && Object.prototype.hasOwnProperty.call(APP_ICONS, app.iconKey) ? APP_ICONS[app.iconKey][1] : typeIcon(app.type);
+  }
 
   const TOKEN_APP_1_NAME = 'Painel';
   const TOKEN_APP_1_LINK = '#';
   const TOKEN_APP_1_TYPE = 'link';
-  const TOKEN_APP_1_ICON = ICON_GLOBE;
+  const TOKEN_APP_1_ICON = ICON_APP_WINDOW;
 
   const TOKEN_APP_2_NAME = 'Wiki';
   const TOKEN_APP_2_LINK = '#';
   const TOKEN_APP_2_TYPE = 'link';
-  const TOKEN_APP_2_ICON = ICON_LINK;
+  const TOKEN_APP_2_ICON = ICON_BOOK_OPEN;
 
   const TOKEN_APP_3_NAME = 'Documentos';
   const TOKEN_APP_3_LINK = '\\\\servidor\\documentos';
   const TOKEN_APP_3_TYPE = 'copiar';
-  const TOKEN_APP_3_ICON = ICON_COPY;
+  const TOKEN_APP_3_ICON = ICON_FOLDER;
 
   const TOKEN_APP_4_NAME = 'Modelos';
   const TOKEN_APP_4_LINK = '\\\\servidor\\modelos';
   const TOKEN_APP_4_TYPE = 'copiar';
-  const TOKEN_APP_4_ICON = ICON_COPY;
+  const TOKEN_APP_4_ICON = ICON_MODAL;
 
   const TOKEN_APP_5_NAME = 'Relatórios';
   const TOKEN_APP_5_LINK = '\\\\servidor\\relatorios';
   const TOKEN_APP_5_TYPE = 'copiar';
-  const TOKEN_APP_5_ICON = ICON_COPY;
+  const TOKEN_APP_5_ICON = ICON_CHART_COLUMN;
 
-  const TOKEN_APP_6_NAME = 'Arquivo';
+  const TOKEN_APP_6_NAME = 'Arquivo morto';
   const TOKEN_APP_6_LINK = '\\\\servidor\\arquivo';
   const TOKEN_APP_6_TYPE = 'copiar';
-  const TOKEN_APP_6_ICON = ICON_COPY;
+  const TOKEN_APP_6_ICON = ICON_ARCHIVE;
 
   const TOKEN_APP_7_NAME = 'Reparar sistema';
   const TOKEN_APP_7_LINK = '#';
   const TOKEN_APP_7_TYPE = 'modal_texto';
-  const TOKEN_APP_7_ICON = ICON_MODAL;
+  const TOKEN_APP_7_ICON = ICON_TERMINAL;
 
   const TOKEN_APP_8_NAME = 'Vazio';
   const TOKEN_APP_8_LINK = '#';
@@ -3406,6 +3503,13 @@
     { name: TOKEN_APP_69_NAME, link: TOKEN_APP_69_LINK, type: TOKEN_APP_69_TYPE, icon: TOKEN_APP_69_ICON, modalText: TOKEN_APP_69_MODAL_TEXT },
     { name: TOKEN_APP_70_NAME, link: TOKEN_APP_70_LINK, type: TOKEN_APP_70_TYPE, icon: TOKEN_APP_70_ICON, modalText: TOKEN_APP_70_MODAL_TEXT }
   ];
+  // The chosen icon of each shortcut (D-0046): a key of APP_ICONS, or '' for the default of its type. A token equal to the
+  // default is the default; an old copy with ICON_GLOBE on its first link keeps the globe, now as a chosen icon
+  TOKEN_APPS_LIST.forEach(app => {
+    const key = app.icon === typeIcon(app.type) ? '' : Object.keys(APP_ICONS).find(k => APP_ICONS[k][1] === app.icon);
+    app.iconKey = key || '';
+    app.icon = appIcon(app);
+  });
   /* ========================================================= */
 
   const $ = id => document.getElementById(id);
@@ -5297,7 +5401,7 @@
       app.name = newName || 'Vazio'; app.link = keptLink; app.type = newTipo; app.modalText = newModalText;
       appModalTexts[currentEditingIndex] = newModalText;
 
-      app.icon = appIconFor(newTipo, currentEditingIndex);
+      app.icon = appIcon(app);
 
       closeAdminModal();
       compactApps();
@@ -5323,7 +5427,7 @@
     return {
       format: CONFIG_FORMAT, version: badge ? badge.textContent.trim() : '', fields, colors: Object.assign({}, sysColors),
       portal: btnPortalLink ? btnPortalLink.getAttribute('href') || '' : TOKEN_PORTAL_LINK,
-      apps: TOKEN_APPS_LIST.map(app => ({ name: app.name, link: app.link, type: app.type,
+      apps: TOKEN_APPS_LIST.map(app => ({ name: app.name, link: app.link, type: app.type, icon: app.iconKey || '',
         text: app.modalText ? sanitizeHTMLToString(decodeModalContent(app.modalText)) : '' }))
     };
   }
@@ -5374,7 +5478,8 @@
       app.name = item.name.trim() || 'Vazio'; app.link = item.link; app.type = item.type;
       app.modalText = text ? btoa(unescape(encodeURIComponent(text))) : '';
       appModalTexts[i] = app.modalText;
-      app.icon = appIconFor(item.type, i);
+      app.iconKey = typeof item.icon === 'string' && Object.prototype.hasOwnProperty.call(APP_ICONS, item.icon) ? item.icon : '';
+      app.icon = appIcon(app);
     });
     renderApps();
     return missing;
@@ -5414,15 +5519,6 @@
   function closeConfigModal() { $('config-overlay').classList.remove('open'); }
   window.openConfigModal = openConfigModal;
   window.closeConfigModal = closeConfigModal;
-
-  // The icon of a shortcut by its type; the first place is the globe of the portal.
-  function appIconFor(type, index) {
-    if (type === 'link') return index === 0 ? ICON_GLOBE : ICON_LINK;
-    if (type === 'copiar') return ICON_COPY;
-    if (type === 'modal_texto') return ICON_MODAL;
-    if (type === 'vazio') return '<svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></svg>';
-    return '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
-  }
 
   // The name of a saved file: the title without accents nor punctuation and the kind, in capitals, as in the
   // capture-engine (D-0043), and the time of the save, so each file keeps a version.
@@ -5467,7 +5563,7 @@
         }
         modaisHtml += `\n<h3>Texto do atalho ${i+1}: ${escapeHTML(app.name)}</h3>\n<p>Cole este texto no editor do atalho.</p>\n<blockquote class="copy-block" title="Copiar o texto">\n${txt || '<p>Vazio</p>'}\n</blockquote>\n`;
       }
-      appsHtml += `  <tr><td>${i+1}</td><td class="val"><code>${escapeHTML(app.name)}</code></td><td class="dropdown">${escapeHTML(app.type)}</td>${linkDisplay}</tr>\n`;
+      appsHtml += `  <tr><td>${i+1}</td><td class="val"><code>${escapeHTML(app.name)}</code></td><td class="dropdown">${escapeHTML(app.type)}</td><td>${app.iconKey ? escapeHTML(APP_ICONS[app.iconKey][0]) : 'Padrão do tipo'}</td>${linkDisplay}</tr>\n`;
     });
 
     const tStart = escapeHTML($('cfg-title-start') ? $('cfg-title-start').value : TOKEN_TITLE_START);
@@ -5574,8 +5670,8 @@ ${pageTokens}
   <tr><td>Sufixo do ticket</td>${getVal('cfg-ticket-suffix', TOKEN_TICKET_SUFFIX)}</tr>
 </table>
 <table class="slot-table">
-  <tr><th>Lugar</th><th>Nome</th><th>Tipo</th><th>Link ou destino</th></tr>
-  <tr><td>Portal</td><td class="val"><code>Portal</code></td><td class="dropdown">link</td><td class="val"><code>${escapeHTML($('btn-portal-link') ? $('btn-portal-link').getAttribute('href') : '#')}</code></td></tr>
+  <tr><th>Lugar</th><th>Nome</th><th>Tipo</th><th>Ícone</th><th>Link ou destino</th></tr>
+  <tr><td>Portal</td><td class="val"><code>Portal</code></td><td class="dropdown">link</td><td>—</td><td class="val"><code>${escapeHTML($('btn-portal-link') ? $('btn-portal-link').getAttribute('href') : '#')}</code></td></tr>
 ${appsHtml}</table>
 ${modaisHtml}
 
@@ -5720,13 +5816,10 @@ ${modaisHtml}
           () => `const TOKEN_APP_${id}_MODAL_TEXT = '${base64Content}';`
         );
         
-        let iconConst = 'ICON_LINK';
-        if (app.type === 'copiar') iconConst = 'ICON_COPY';
-        else if (app.type === 'modal_texto') iconConst = 'ICON_MODAL';
-        else if (app.type === 'vazio') iconConst = `'<svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/></svg>'`;
-        else if (app.type === 'nova_sessao') iconConst = `'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'`;
-        else if (app.icon === ICON_GLOBE) iconConst = 'ICON_GLOBE';
-        else if (app.icon === ICON_LINK) iconConst = 'ICON_LINK';
+        // the constant of the chosen icon, or the default of the type; an empty place and an old Nova sessão have their own
+        let iconConst = app.iconKey && Object.prototype.hasOwnProperty.call(APP_ICONS, app.iconKey) ? APP_ICONS[app.iconKey][2]
+          : ({ link: 'ICON_LINK', copiar: 'ICON_COPY', modal_texto: 'ICON_MODAL' })[app.type];
+        if (!iconConst) iconConst = app.type === 'vazio' ? 'ICON_EMPTY' : 'ICON_SESSION';
         
         newHTML = newHTML.replace(new RegExp(`const TOKEN_APP_${id}_ICON = .*?;[ \\t]*$`, 'm'), () => `const TOKEN_APP_${id}_ICON = ${iconConst};`);
       });
@@ -5883,6 +5976,7 @@ ${modaisHtml}
   const CTX_RENAME = '<path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6"/><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7"/><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1"/><path d="M9 6v12"/>';
   const CTX_TYPE = '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>';
   const CTX_ADD = '<path d="M5 12h14"/><path d="M12 5v14"/>';
+  const CTX_IMAGE = '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>';
   const TYPE_LABELS = { link: 'Link', copiar: 'Copiar', modal_texto: 'Texto', vazio: 'Oculto', nova_sessao: 'Nova sessão' };
   const svgInner = svg => svg.replace(/^<svg[^>]*>|<\/svg>$/g, '');
 
@@ -5962,7 +6056,7 @@ ${modaisHtml}
     if (type === app.type) return;
     if ((type === 'link' || type === 'copiar') && (app.type === 'link' || app.type === 'copiar')) {
       app.type = type;
-      app.icon = appIconFor(type, index);
+      app.icon = appIcon(app);
       renderApps();
       return;
     }
@@ -5976,17 +6070,53 @@ ${modaisHtml}
   function typeSub(index) {
     const app = TOKEN_APPS_LIST[index];
     const rows = [['link', ICON_LINK], ['copiar', ICON_COPY], ['modal_texto', ICON_MODAL]];
-    if (!rows.some(r => r[0] === app.type)) rows.push([app.type, appIconFor(app.type, index)]); // an old type, only on its shortcut
+    if (!rows.some(r => r[0] === app.type)) rows.push([app.type, typeIcon(app.type)]); // an old type, only on its shortcut
     const m = document.createElement('div');
     rows.forEach(([type, icon]) => m.append(ctxRadio(svgInner(icon), TYPE_LABELS[type], app.type === type, () => setAppType(index, type))));
+    return m;
+  }
+
+  // Trocar ícone (D-0046): "Padrão do tipo" and the 16 icons, any of them for any type. The chosen one has the ring of the
+  // chosen colour (padroes/cor-escolhida.md, option A); each icon has its label in the tooltip and for the screen reader
+  function setAppIcon(index, key) {
+    const app = TOKEN_APPS_LIST[index];
+    app.iconKey = key;
+    app.icon = appIcon(app);
+    renderApps();
+  }
+  function iconSub(index) {
+    const app = TOKEN_APPS_LIST[index];
+    const m = document.createElement('div');
+    m.className = 'ctx-icons';
+    m.append(ctxRadio(svgInner(typeIcon(app.type)), 'Padrão do tipo', !app.iconKey, () => setAppIcon(index, '')));
+    const sep = document.createElement('div');
+    sep.className = 'ctx-sep';
+    sep.setAttribute('role', 'separator');
+    const grid = document.createElement('div');
+    grid.className = 'ctx-pick-grid';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', 'Ícones');
+    Object.keys(APP_ICONS).forEach(key => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ctx-pick';
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('aria-checked', String(app.iconKey === key));
+      b.title = APP_ICONS[key][0];
+      b.innerHTML = APP_ICONS[key][1];
+      b.firstElementChild.classList.add('ctx-pick-icon');
+      b.addEventListener('click', () => { ctxClose(); setAppIcon(index, key); });
+      grid.append(b);
+    });
+    m.append(sep, grid);
     return m;
   }
 
   // Adicionar atalho: a link named "Novo atalho" in the empty place, with its name open to be written
   function addApp(index) {
     const app = TOKEN_APPS_LIST[index];
-    Object.assign(app, { name: 'Novo atalho', link: '#', type: 'link', modalText: '' });
-    app.icon = appIconFor('link', index);
+    Object.assign(app, { name: 'Novo atalho', link: '#', type: 'link', modalText: '', iconKey: '' });
+    app.icon = appIcon(app);
     compactApps();
     renderApps();
     renameApp(TOKEN_APPS_LIST.indexOf(app));
@@ -5999,6 +6129,7 @@ ${modaisHtml}
       const full = !TOKEN_APPS_LIST.some((a, i) => i > index && isEmptyPlace(a));
       return [[[CTX_VIEW, 'Visualizar', () => viewApp(index)], [CTX_EDIT, 'Editar conteúdo', () => window.adminEditApp(index)]],
         [[CTX_TYPE, 'Tipo', null, false, TYPE_LABELS[app.type] || '', () => typeSub(index)],
+          [CTX_IMAGE, 'Trocar ícone', null, false, '', () => iconSub(index)],
           [CTX_RENAME, 'Renomear', () => renameApp(index), false, 'F2']],
         [[CTX_DUP, 'Duplicar', () => duplicateApp(index), full], [CTX_DEL, 'Eliminar', () => eliminateApp(index)]]];
     },
@@ -6055,7 +6186,7 @@ ${modaisHtml}
   // Eliminar: the shortcut leaves for good, with no window and no undo, as "Eliminar sessão" in the capture-engine. Its place
   // becomes empty (name, link and text go), so it is not a hidden shortcut, and the empty place goes to the end (F-0067)
   function eliminateApp(index) {
-    TOKEN_APPS_LIST[index] = { name: 'Vazio', link: '#', type: 'vazio', icon: appIconFor('vazio', index), modalText: '' };
+    TOKEN_APPS_LIST[index] = { name: 'Vazio', link: '#', type: 'vazio', icon: ICON_EMPTY, iconKey: '', modalText: '' };
     compactApps();
     renderApps();
   }
