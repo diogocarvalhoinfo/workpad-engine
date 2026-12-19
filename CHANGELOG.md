@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Modificado
 
+- **Os ícones dos tipos Link, Copiar e Texto seguem o desenho atual do Lucide.** São o `external-link`, o `copy` e o `file-text` da versão 1.47.0, os mesmos do seletor de ícones desta versão. Antes, eram os desenhos antigos, com outra forma de seta e de folha. Medido no Edge, em 1536 × 777, nos dois temas: só a fila dos ícones muda.
 - **Os diagramas da Arquitetura não usam mais a cor de destaque.** O bloco Quine perde a borda nos componentes, e só o Download do fluxo do export fica com a cor do projeto, o cinza. Os textos do fluxo seguem os do capture-engine. Segue a decisão D-0077 do repositório de referência. Pedido do dono.
 
 ## [1.0.0] - 2026-12-02
