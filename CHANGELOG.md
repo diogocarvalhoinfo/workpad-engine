@@ -19,6 +19,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 - **Os ícones dos tipos Link, Copiar e Texto seguem o desenho atual do Lucide.** São o `external-link`, o `copy` e o `file-text` da versão 1.47.0, os mesmos do seletor de ícones desta versão. Antes, eram os desenhos antigos, com outra forma de seta e de folha. Medido no Edge, em 1536 × 777, nos dois temas: só a fila dos ícones muda.
 - **Os diagramas da Arquitetura não usam mais a cor de destaque.** O bloco Quine perde a borda nos componentes, e só o Download do fluxo do export fica com a cor do projeto, o cinza. Os textos do fluxo seguem os do capture-engine. Segue a decisão D-0077 do repositório de referência. Pedido do dono.
 
+### Removido
+
+- **O tipo "Oculto" sai da edição de um atalho.** O "Eliminar" faz o que ele fazia. Um atalho oculto de uma cópia antiga continua escondido, aparece no modo admin e mostra o tipo "Oculto" só para ele. (D-0047)
+
 ## [1.0.0] - 2026-12-02
 
 Primeira versão pública. Um bloco de notas com o modelo da equipe e atalhos para abrir, copiar e colar, em um único arquivo HTML que funciona sem internet.

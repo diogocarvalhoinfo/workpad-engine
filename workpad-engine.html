@@ -5313,10 +5313,13 @@
     { value: 'modal_texto', label: 'Texto', icon: ICON_MODAL }
   ];
 
+  // Nova sessão and Oculto left the edit (D-0037, D-0047): their chip shows only on a shortcut that already has the type,
+  // so an old copy keeps it; Eliminar took the place of Oculto
+  const OLD_TYPES = ['nova_sessao', 'vazio'];
   if (chipsGroup) {
     chipsGroup.innerHTML = chipOptions.map(opt => `
-      <input type="radio" name="app_tipo_edit" id="chip_${opt.value}" value="${opt.value}" class="chip-input"${opt.value === 'nova_sessao' ? ' hidden' : ''}>
-      <label for="chip_${opt.value}" class="chip-label"${opt.value === 'nova_sessao' ? ' hidden' : ''}>${opt.icon}<span>${opt.label}</span></label>
+      <input type="radio" name="app_tipo_edit" id="chip_${opt.value}" value="${opt.value}" class="chip-input"${OLD_TYPES.includes(opt.value) ? ' hidden' : ''}>
+      <label for="chip_${opt.value}" class="chip-label"${OLD_TYPES.includes(opt.value) ? ' hidden' : ''}>${opt.icon}<span>${opt.label}</span></label>
     `).join('');
     chipsGroup.addEventListener('change', syncAdminTypeUI);
   }
@@ -5333,10 +5336,12 @@
   window.adminEditApp = function(index) {
     const app = TOKEN_APPS_LIST[index];
     currentEditingIndex = index;
-    // the type Nova sessão left the edit; a shortcut that already has it keeps the chip, so it is not saved as Oculto (D-0037)
-    const legacy = app.type === 'nova_sessao';
-    $('chip_nova_sessao').hidden = !legacy;
-    document.querySelector('label[for="chip_nova_sessao"]').hidden = !legacy;
+    // the types Nova sessão and Oculto left the edit; a shortcut that already has one keeps its chip (D-0037, D-0047)
+    OLD_TYPES.forEach(type => {
+      const hide = app.type !== type;
+      $(`chip_${type}`).hidden = hide;
+      document.querySelector(`label[for="chip_${type}"]`).hidden = hide;
+    });
     $('admin-edit-title').textContent = `Editar atalho ${index + 1}`;
     $('admin-input-name').value = app.name;
     $('admin-input-link').value = app.link;
@@ -5391,7 +5396,7 @@
 
       const app = TOKEN_APPS_LIST[currentEditingIndex];
       const checkedChip = document.querySelector('input[name="app_tipo_edit"]:checked');
-      const newTipo = checkedChip ? checkedChip.value : 'vazio';
+      const newTipo = checkedChip ? checkedChip.value : app.type; // no chip checked: the type stays
       const editorEl = $('admin-modal-texto-editor');
       const rawHTML = editorEl ? editorEl.innerHTML : '';
       // only the state of the saved type stays: the text of a link and the address of a text are dropped (F-0068)
