@@ -6,7 +6,14 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Adicionado
+
+- **"Visualizar" no clique direito de um atalho, também na "Lite".** Mostra o texto, o endereço ou o caminho, para ler e copiar; em um link, "Abrir" abre o endereço, e no modo admin "Editar" abre o painel. O menu passou do bloco `ADMIN_JS` para o núcleo. (D-0050)
+- **Renomear, mudar o tipo e adicionar um atalho pelo clique direito, no modo admin.** O menu tem "Visualizar", "Editar conteúdo", "Tipo", "Renomear", "Duplicar" e "Eliminar". O F2 também renomeia, no lugar. O lugar vazio e a área livre do card têm "Adicionar atalho", e o título de um card, "Renomear", que grava no campo do Visual Builder. O submenu "Tipo" troca entre Link e Copiar na hora e abre o painel para os outros tipos. O menu e o submenu seguem os do capture-engine, com as setas, o Esc e o Tab. (D-0045)
+
 ### Modificado
+
+- **No modo admin, o clique em um atalho faz o mesmo que fora dele.** Ele abre o link, copia o caminho ou mostra o texto, e quem administra vê o comportamento real. O painel abre pelo clique direito, "Editar conteúdo", e o clique no lugar vazio cria um atalho. (D-0045)
 
 - **Os ícones dos tipos Link, Copiar e Texto seguem o desenho atual do Lucide.** São o `external-link`, o `copy` e o `file-text` da versão 1.47.0, os mesmos do seletor de ícones desta versão. Antes, eram os desenhos antigos, com outra forma de seta e de folha. Medido no Edge, em 1536 × 777, nos dois temas: só a fila dos ícones muda.
 - **Os diagramas da Arquitetura não usam mais a cor de destaque.** O bloco Quine perde a borda nos componentes, e só o Download do fluxo do export fica com a cor do projeto, o cinza. Os textos do fluxo seguem os do capture-engine. Segue a decisão D-0077 do repositório de referência. Pedido do dono.

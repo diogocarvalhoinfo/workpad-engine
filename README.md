@@ -112,7 +112,7 @@ Get-ADUser -Identity nome.apelido -Properties PasswordLastSet | Select-Object Na
 1. Abra o Motor servido por um endereço `http://`, como em "Instalar na rede", abaixo.
 2. Clique 6 vezes no logo ou no nome, em menos de 3 segundos, para ligar o modo administrador.
 3. Clique na engrenagem ("Visual Builder"), na barra do topo, e configure as abas.
-4. Clique em cada atalho de "Links úteis" para mudar o nome, o tipo e o endereço. Um lugar vazio, depois do último, recebe o próximo. Arraste um atalho para mudar o lugar dele.
+4. Clique com o botão direito em cada atalho de "Links úteis" e escolha "Editar conteúdo" para mudar o nome, o tipo e o endereço. Um clique no lugar vazio, depois do último, cria o próximo. Arraste um atalho para mudar o lugar dele.
 5. Clique no disquete ("Exportar Versão") e escolha a cópia "Administrador" ou a "Lite".
 
 Para sair do modo administrador, clique 3 vezes no logo ou no nome em menos de 1 segundo. Cada exportação também o desliga.
@@ -128,7 +128,12 @@ As opções de um interruptor desligado ficam escondidas até ele ser ligado, e 
 
 Sem endereço no "Link do portal", o globo do card não faz nada.
 
-No modo administrador, o clique direito em um atalho abre "Editar", "Duplicar" e "Eliminar", que apaga na hora. Fora dele, e na "Lite", o clique direito não abre menu, a não ser em um campo de texto; o Shift + clique direito abre o do navegador.
+<details>
+<summary>O menu do clique direito</summary>
+
+O clique direito em um atalho abre "Visualizar", também na "Lite": o texto, o endereço ou o caminho do atalho, para ler e copiar. No modo administrador, o menu tem ainda "Editar conteúdo", "Tipo", "Renomear", "Duplicar" e "Eliminar", que apaga na hora. O F2 também renomeia o atalho. No modo administrador, o clique em um atalho faz o mesmo que fora dele, e o clique no lugar vazio cria um atalho. No lugar vazio e na área livre do card, o menu tem "Adicionar atalho", e no título de um card, "Renomear". Fora dos atalhos, o clique direito não abre menu, a não ser em um campo de texto; o Shift + clique direito abre o do navegador.
+
+</details>
 
 Com um card desligado, o card dos atalhos ocupa o espaço dele, e os atalhos enchem a largura do card. Sozinho, o card dos atalhos ocupa a tela inteira. Sem o card dos atalhos, os outros dividem a largura.
 

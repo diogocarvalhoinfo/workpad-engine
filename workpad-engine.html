@@ -856,6 +856,38 @@
     pointer-events: none;
   }
 
+  /* The second action beside the main one, as Abrir and Editar in Visualizar: only the outline (D-0050) */
+  .btn-send.secondary {
+    background: transparent;
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .btn-send.secondary:hover:not(:disabled) { background: var(--color-background); }
+  .btn-send[hidden] { display: none; }
+
+  /* Visualizar: the actions under the content, side by side, and the address or the path as plain text (D-0050) */
+  .rules-actions {
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+    margin-top: auto;
+  }
+
+  .rules-label {
+    margin: 0 0 calc(var(--spacing) * 1);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-muted-foreground);
+    text-transform: uppercase;
+  }
+
+  .rules-value {
+    margin: 0;
+    font-family: var(--font-mono);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
   .card-status {
     display: flex;
     align-items: center;
@@ -2032,6 +2064,65 @@
     cursor: default;
   }
 
+  /* The key or the type at the right of an item, the arrow of a submenu and the mark of the chosen row, as in the
+     capture-engine; a line separates the groups (D-0045) */
+  .ctx-key {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 1);
+    margin-left: auto;
+    padding-left: calc(var(--spacing) * 6);
+    font-size: var(--text-xs);
+    color: var(--color-muted-foreground);
+  }
+
+  .ctx-key .ctx-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ctx-key .ctx-check {
+    stroke: var(--color-foreground);
+  }
+
+  .ctx-sep {
+    height: 1px;
+    margin: calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);
+    background: var(--color-border);
+  }
+
+  /* Renomear in place: a field wider than the shortcut, centred on it and over the names beside it (D-0045) */
+  #app-grid input.app-rename {
+    position: relative;
+    width: 10rem;
+    flex-shrink: 0;
+    margin: 0 calc(var(--spacing) * -8);
+    padding: 0 calc(var(--spacing) * 1);
+    border: 1px solid var(--color-ring);
+    border-radius: var(--radius-sm);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font-family: inherit;
+    font-size: var(--text-control);
+    line-height: var(--leading-label);
+    text-align: center;
+    outline: var(--focus-width) solid var(--color-ring);
+    outline-offset: 1px;
+  }
+
+  .header-text input.title-rename {
+    width: 100%;
+    max-width: 16rem;
+    padding: 0 calc(var(--spacing) * 1);
+    border: 1px solid var(--color-ring);
+    border-radius: var(--radius-sm);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font: inherit;
+    outline: var(--focus-width) solid var(--color-ring);
+    outline-offset: 1px;
+  }
+
   /* The drag of the shortcuts in the admin mode, as the thumbnails of the capture-engine (D-0033): the others slide to their place */
   .app-block.reorder-anim {
     transition: transform var(--duration-moderate-02) var(--ease-emphasized);
@@ -2437,10 +2528,16 @@
           <h2 id="rules-title">Texto</h2>
         </div>
         <div id="rules-content" class="ticket-preview rich-text-content" style="height: 300px; overflow-y: auto; font-size: var(--text-control); line-height: var(--leading-reading); user-select: text; cursor: auto; color: var(--color-foreground);"></div>
-        <button id="btn-copy-modal" class="btn-send" onclick="copyModalContent()" style="margin-top: auto;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span style="pointer-events:none;">Copiar Conteúdo</span>
-        </button>
+        <div class="rules-actions">
+          <button id="btn-copy-modal" class="btn-send" onclick="copyModalContent()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="btn-copy-modal-text" style="pointer-events:none;">Copiar Conteúdo</span>
+          </button>
+          <a id="btn-open-link" class="btn-send secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <span>Abrir</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -4440,12 +4537,50 @@
     return box.innerHTML;
   }
 
-  window.showModalText = function(encodedContent, titulo) {
+  // The view of a shortcut: the formatted text, or the address or the path as plain text (rulesPlain), which the copy
+  // button copies alone. Abrir shows only for a link with an address, and Editar only in the admin mode (D-0050)
+  let rulesPlain = null;
+  function rulesActions(copyLabel, link, index) {
+    $('btn-copy-modal-text').textContent = copyLabel;
+    const open = $('btn-open-link');
+    const canOpen = !!link && link !== '#' && isSafeUrl(link);
+    open.hidden = !canOpen;
+    open.setAttribute('href', canOpen ? link : '#');
+    const edit = $('btn-edit-app');
+    if (edit) {
+      edit.hidden = !isAdminMode;
+      edit.dataset.index = index;
+    }
+  }
+
+  window.showModalText = function(encodedContent, titulo, index) {
     const rTitle = $('rules-title');
     if (rTitle) rTitle.textContent = titulo || 'Informação';
     if (rulesContentEl) { rulesContentEl.replaceChildren(sanitizeHTML(decodeModalContent(encodedContent))); rulesContentEl.style.whiteSpace = 'normal'; }
+    rulesPlain = null;
+    rulesActions('Copiar Conteúdo', '', index);
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
   };
+
+  // Visualizar (D-0050): the view of a shortcut of any type, read only, with the content ready to select and copy
+  function viewApp(index) {
+    const app = TOKEN_APPS_LIST[index];
+    if (app.type === 'modal_texto') {
+      window.showModalText(app.modalText, app.name, index);
+      return;
+    }
+    $('rules-title').textContent = app.name;
+    const label = document.createElement('p');
+    label.className = 'rules-label';
+    label.textContent = app.type === 'link' ? 'Endereço' : 'Caminho';
+    const value = document.createElement('p');
+    value.className = 'rules-value';
+    value.textContent = app.link;
+    rulesContentEl.replaceChildren(label, value);
+    rulesPlain = app.link;
+    rulesActions('Copiar', app.type === 'link' ? app.link : '', index);
+    $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
+  }
 
   // [V3.8] Copiar conteúdo rich text para clipboard (Clipboard API com fallback legacy)
   window.copyModalContent = function() {
@@ -4472,6 +4607,13 @@
         setTimeout(() => { btn.innerHTML = original; btn.className = originalClass; }, 2000);
       }
     };
+    if (rulesPlain !== null) {
+      // an address or a path: only the value, as plain text, and not the label above it
+      const text = rulesPlain;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(doFeedback).catch(doErrorFeedback);
+      else doErrorFeedback();
+      return;
+    }
     if (navigator.clipboard && window.ClipboardItem) {
       const htmlBlob = new Blob([htmlContent], { type: 'text/html' });
       const textBlob = new Blob([plainText], { type: 'text/plain' });
@@ -4489,6 +4631,182 @@
       if (success) doFeedback(); else doErrorFeedback();
     }
   };
+
+  // The menu of the right click, as in the capture-engine (D-0031, D-0045): items in groups with a line between them, a
+  // submenu beside its item (on the left when the right has no room) and the keys of the APG menu pattern. It is in the
+  // core: out of the admin mode and in the Lite copy, a shortcut has Visualizar (D-0050); the ADMIN_JS block adds the rest
+  const CTX_VIEW = '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>';
+  const CTX_CHEV = '<path d="m9 18 6-6-6-6"/>';
+  const CTX_CHECK = '<path d="M20 6 9 17l-5-5"/>';
+  let ctxMenu = null, ctxSub = null, ctxFrom = null, ctxByPointer = false, ctxAdmin = null;
+  window.addEventListener('pointerdown', () => { ctxByPointer = true; }, true);
+  window.addEventListener('keydown', () => { ctxByPointer = false; }, true);
+  const ctxIcon = (d, cls) => `<svg class="ctx-icon${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  // the page grows with the zoom of the html (D-0003): a position measured on the screen is divided by it
+  const ctxZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  function ctxSubClose() {
+    if (!ctxSub) return;
+    ctxSub.from.setAttribute('aria-expanded', 'false');
+    ctxSub.remove();
+    ctxSub = null;
+  }
+  function ctxClose() {
+    ctxSubClose();
+    if (!ctxMenu) return;
+    ctxMenu.remove();
+    ctxMenu = null;
+    if (ctxFrom && ctxFrom.isConnected) ctxFrom.focus({ preventScroll: true });
+    ctxFrom = null;
+  }
+  // the point of the menu: the pointer, or under the element when the menu key opened it
+  function ctxPoint(e, el) {
+    if (e.clientX || e.clientY) return [e.clientX, e.clientY];
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2, r.bottom];
+  }
+  // One item: [icon, label, action, disabled, text at the right, submenu]; with a submenu (a function that builds it),
+  // the item opens it on the click, under the pointer or by the right arrow
+  function ctxItem([icon, label, fn, disabled, key, sub]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ctx-item';
+    b.disabled = !!disabled;
+    b.setAttribute('role', 'menuitem');
+    b.innerHTML = ctxIcon(icon);
+    const l = document.createElement('span');
+    l.textContent = label;
+    b.append(l);
+    if (key || sub) {
+      const k = document.createElement('span');
+      k.className = 'ctx-key';
+      if (key) k.append(document.createTextNode(key));
+      if (sub) k.insertAdjacentHTML('beforeend', ctxIcon(CTX_CHEV));
+      b.append(k);
+    }
+    if (sub) {
+      b.sub = sub;
+      b.setAttribute('aria-haspopup', 'menu');
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => ctxSubOpen(b, true));
+      b.addEventListener('mouseenter', () => ctxSubOpen(b, false));
+    } else {
+      b.addEventListener('click', () => { ctxClose(); fn(); });
+      b.addEventListener('mouseenter', ctxSubClose);
+    }
+    return b;
+  }
+  // A row of a submenu where one row is the chosen one: menuitemradio, with the check at the right
+  function ctxRadio(icon, label, checked, fn) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ctx-item';
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(checked));
+    b.innerHTML = ctxIcon(icon);
+    const l = document.createElement('span');
+    l.textContent = label;
+    const k = document.createElement('span');
+    k.className = 'ctx-key';
+    if (checked) k.innerHTML = ctxIcon(CTX_CHECK, 'ctx-check');
+    b.append(l, k);
+    b.addEventListener('click', () => { ctxClose(); fn(); });
+    return b;
+  }
+  function ctxOpen(x, y, groups) {
+    ctxClose();
+    ctxFrom = document.activeElement;
+    const m = document.createElement('div');
+    m.className = 'ctx-menu';
+    m.setAttribute('role', 'menu');
+    groups.filter(g => g.length).forEach((g, gi) => {
+      if (gi) {
+        const s = document.createElement('div');
+        s.className = 'ctx-sep';
+        s.setAttribute('role', 'separator');
+        m.append(s);
+      }
+      g.forEach(it => m.append(ctxItem(it)));
+    });
+    document.body.append(m);
+    ctxMenu = m;
+    const z = ctxZoom(), r = m.getBoundingClientRect();
+    m.style.left = Math.max(4, Math.min(x, innerWidth - r.width - 4)) / z + 'px';
+    m.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) / z + 'px';
+    // by the mouse, the menu takes the focus and no item is marked until an arrow; by the keys, the first item
+    if (ctxByPointer) {
+      m.tabIndex = -1;
+      m.focus({ preventScroll: true });
+    } else m.querySelector('.ctx-item:not(:disabled)').focus({ preventScroll: true });
+  }
+  function ctxSubOpen(b, focus) {
+    if (!ctxSub || ctxSub.from !== b) {
+      ctxSubClose();
+      const m = b.sub();
+      m.classList.add('ctx-menu', 'ctx-sub');
+      m.setAttribute('role', 'menu');
+      m.from = b;
+      document.body.append(m);
+      ctxSub = m;
+      b.setAttribute('aria-expanded', 'true');
+      const z = ctxZoom(), pr = ctxMenu.getBoundingClientRect(), br = b.getBoundingClientRect(), r = m.getBoundingClientRect();
+      let x = pr.right - 4, y = br.top - 5;
+      if (x + r.width > innerWidth - 4) x = pr.left - r.width + 4;
+      if (x < 4) {
+        x = Math.max(4, Math.min(br.left + 24, innerWidth - r.width - 4));
+        y = br.bottom;
+      }
+      m.style.left = x / z + 'px';
+      m.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) / z + 'px';
+    }
+    if (focus) {
+      const f = ctxSub.querySelector('.ctx-item:not(:disabled), .ctx-pick');
+      if (f) f.focus({ preventScroll: true });
+    }
+  }
+  document.addEventListener('pointerdown', e => {
+    if (ctxMenu && !ctxMenu.contains(e.target) && !(ctxSub && ctxSub.contains(e.target))) ctxClose();
+  }, true);
+  window.addEventListener('blur', ctxClose);
+  window.addEventListener('resize', ctxClose);
+  document.addEventListener('scroll', ctxClose, true);
+  // The keys of an open menu: up and down move, right opens the submenu, left and Esc go back from it, Tab and Esc close
+  document.addEventListener('keydown', e => {
+    if (!ctxMenu) return;
+    const a = document.activeElement, inSub = !!ctxSub && ctxSub.contains(a), k = e.key;
+    const items = [...(inSub ? ctxSub : ctxMenu).querySelectorAll('.ctx-item:not(:disabled), .ctx-pick')], i = items.indexOf(a);
+    const stop = () => { e.preventDefault(); e.stopPropagation(); };
+    if (k === 'Tab' || (k === 'Escape' && !inSub)) {
+      stop();
+      ctxClose();
+    } else if (inSub && (k === 'Escape' || k === 'ArrowLeft')) {
+      stop();
+      const from = ctxSub.from;
+      ctxSubClose();
+      from.focus({ preventScroll: true });
+    } else if (k === 'ArrowRight' && a && a.sub) {
+      stop();
+      ctxSubOpen(a, true);
+    } else if ((k === 'ArrowDown' || k === 'ArrowUp') && items.length) {
+      stop();
+      const down = k === 'ArrowDown';
+      items[i < 0 ? (down ? 0 : items.length - 1) : (i + (down ? 1 : items.length - 1)) % items.length].focus();
+    }
+  }, true);
+  // The right click on a shortcut: the admin menu in the admin mode, else Visualizar. An empty place and a hidden
+  // shortcut have no menu out of the admin mode; the rule of the core below keeps the menu of the browser away (D-0031)
+  if ($('app-grid')) $('app-grid').addEventListener('contextmenu', e => {
+    const block = e.target.closest('.app-block');
+    if (e.shiftKey || !block || e.target.closest('input')) return;
+    const index = parseInt(block.dataset.index, 10);
+    if (isAdminMode && ctxAdmin) {
+      e.preventDefault();
+      ctxOpen(...ctxPoint(e, block), ctxAdmin.app(index));
+      return;
+    }
+    if (TOKEN_APPS_LIST[index].type === 'vazio') return;
+    e.preventDefault();
+    ctxOpen(...ctxPoint(e, block), [[[CTX_VIEW, 'Visualizar', () => viewApp(index)]]]);
+  });
 
   /* ADMIN_JS_START */
 
@@ -5556,90 +5874,183 @@ ${modaisHtml}
       SysLogger.info(SYS_LOG_MESSAGES.export_success);
       setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
   };
-  // The right click on a shortcut, in the admin mode: the menu of the app, as in the capture-engine, with Editar. Out of
-  // the admin mode and in the Lite copy, the right click does nothing (the rule is in the core, after renderApps) (D-0031)
+  // The admin items of the right click (D-0045): the menu itself is in the core, so Visualizar also works in the Lite
+  // copy (D-0050). A shortcut: Visualizar, Editar conteúdo, Tipo, Renomear, Duplicar and Eliminar; an empty place:
+  // Adicionar atalho; the title of a card: Renomear
   const CTX_DUP = '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11M14.5 11v7M11 14.5h7"/>';
   const CTX_DEL = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>';
   const CTX_EDIT = '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>';
-  let ctxMenu = null, ctxFrom = null, ctxByPointer = false;
-  window.addEventListener('pointerdown', () => { ctxByPointer = true; }, true);
-  window.addEventListener('keydown', () => { ctxByPointer = false; }, true);
-  function ctxClose() {
-    if (!ctxMenu) return;
-    ctxMenu.remove();
-    ctxMenu = null;
-    if (ctxFrom && ctxFrom.isConnected) ctxFrom.focus({ preventScroll: true });
-    ctxFrom = null;
-  }
-  function ctxOpen(x, y, items) {
-    ctxClose();
-    ctxFrom = document.activeElement;
-    const m = document.createElement('div');
-    m.className = 'ctx-menu';
-    m.setAttribute('role', 'menu');
-    items.forEach(([icon, label, fn, disabled]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ctx-item';
-      b.disabled = !!disabled;
-      b.setAttribute('role', 'menuitem');
-      b.innerHTML = `<svg class="ctx-icon" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;
-      const l = document.createElement('span');
-      l.textContent = label;
-      b.append(l);
-      b.addEventListener('click', () => {
-        ctxClose();
-        fn();
-      });
-      m.append(b);
+  const CTX_RENAME = '<path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6"/><path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7"/><path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1"/><path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1"/><path d="M9 6v12"/>';
+  const CTX_TYPE = '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>';
+  const CTX_ADD = '<path d="M5 12h14"/><path d="M12 5v14"/>';
+  const TYPE_LABELS = { link: 'Link', copiar: 'Copiar', modal_texto: 'Texto', vazio: 'Oculto', nova_sessao: 'Nova sessão' };
+  const svgInner = svg => svg.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+
+  // Renomear in place: a field over the name; Enter or leaving the field keeps the name, Esc or an empty name keeps the
+  // old one. F2 on a shortcut also opens the field (D-0045)
+  function renameApp(index) {
+    const block = document.querySelector(`#app-grid .app-block[data-index="${index}"]`);
+    const label = block && block.querySelector('.app-label');
+    if (!label) return;
+    const field = document.createElement('input');
+    field.type = 'text';
+    field.className = 'app-rename';
+    field.maxLength = 200;
+    field.autocomplete = 'off';
+    field.spellcheck = false;
+    field.value = TOKEN_APPS_LIST[index].name;
+    field.setAttribute('aria-label', 'Nome do atalho');
+    label.replaceWith(field);
+    field.focus();
+    field.select();
+    let done = false;
+    const end = keep => {
+      if (done) return;
+      done = true;
+      const v = field.value.trim();
+      if (keep && v) TOKEN_APPS_LIST[index].name = v;
+      renderApps();
+      const again = document.querySelector(`#app-grid .app-block[data-index="${index}"]`);
+      if (again) again.focus({ preventScroll: true });
+    };
+    field.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'Enter') { e.preventDefault(); end(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); end(false); }
     });
-    document.body.append(m);
-    ctxMenu = m;
-    // the page grows with the zoom of the html (D-0003): a position measured on the screen is divided by it
-    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, r = m.getBoundingClientRect();
-    m.style.left = Math.max(4, Math.min(x, innerWidth - r.width - 4)) / z + 'px';
-    m.style.top = Math.max(4, Math.min(y, innerHeight - r.height - 4)) / z + 'px';
-    // by the mouse, the menu takes the focus and no item is marked until an arrow; by the keys, the first item
-    if (ctxByPointer) {
-      m.tabIndex = -1;
-      m.focus({ preventScroll: true });
-    } else m.querySelector('.ctx-item:not(:disabled)').focus({ preventScroll: true });
+    field.addEventListener('blur', () => end(true));
+    field.addEventListener('click', e => e.stopPropagation());
   }
-  document.addEventListener('pointerdown', e => { if (ctxMenu && !ctxMenu.contains(e.target)) ctxClose(); }, true);
-  window.addEventListener('blur', ctxClose);
-  window.addEventListener('resize', ctxClose);
-  document.addEventListener('scroll', ctxClose, true);
-  document.addEventListener('keydown', e => {
-    if (!ctxMenu) return;
-    const items = [...ctxMenu.querySelectorAll('.ctx-item:not(:disabled)')], i = items.indexOf(document.activeElement);
-    if (e.key === 'Escape' || e.key === 'Tab') {
-      e.preventDefault();
+
+  // Renomear the title of a card: the same field, saved in the field of the Visual Builder; an empty title goes back to
+  // the text of the page (D-0024, D-0045)
+  function renameTitle(id) {
+    const title = $(id), source = textField(id);
+    if (!title || !source) return;
+    const field = document.createElement('input');
+    field.type = 'text';
+    field.className = 'title-rename';
+    field.maxLength = source.maxLength > 0 ? source.maxLength : 200;
+    field.autocomplete = 'off';
+    field.value = title.textContent;
+    field.setAttribute('aria-label', 'Título do card');
+    title.replaceChildren(field);
+    field.focus();
+    field.select();
+    let done = false;
+    const end = keep => {
+      if (done) return;
+      done = true;
+      if (keep) {
+        source.value = field.value.trim();
+        source.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      applyEditableTexts();
+    };
+    field.addEventListener('keydown', e => {
       e.stopPropagation();
-      ctxClose();
-    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      e.stopPropagation();
-      const down = e.key === 'ArrowDown';
-      items[i < 0 ? (down ? 0 : items.length - 1) : (i + (down ? 1 : items.length - 1)) % items.length].focus();
+      if (e.key === 'Enter') { e.preventDefault(); end(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); end(false); }
+    });
+    field.addEventListener('blur', () => end(true));
+  }
+
+  // Tipo: between Link and Copiar the address stays; another type opens the panel in it, saved only by "Aplicar
+  // Alterações", so nothing is lost by a wrong click (F-0068)
+  function setAppType(index, type) {
+    const app = TOKEN_APPS_LIST[index];
+    if (type === app.type) return;
+    if ((type === 'link' || type === 'copiar') && (app.type === 'link' || app.type === 'copiar')) {
+      app.type = type;
+      app.icon = appIconFor(type, index);
+      renderApps();
+      return;
     }
-  }, true);
-  if ($('app-grid')) $('app-grid').addEventListener('contextmenu', e => {
-    if (!isAdminMode || e.shiftKey) return;
-    const block = e.target.closest('.app-block');
-    if (!block) return;
+    window.adminEditApp(index);
+    const chip = document.querySelector(`input[name="app_tipo_edit"][value="${type}"]`);
+    if (chip) {
+      chip.checked = true;
+      syncAdminTypeUI();
+    }
+  }
+  function typeSub(index) {
+    const app = TOKEN_APPS_LIST[index];
+    const rows = [['link', ICON_LINK], ['copiar', ICON_COPY], ['modal_texto', ICON_MODAL]];
+    if (!rows.some(r => r[0] === app.type)) rows.push([app.type, appIconFor(app.type, index)]); // an old type, only on its shortcut
+    const m = document.createElement('div');
+    rows.forEach(([type, icon]) => m.append(ctxRadio(svgInner(icon), TYPE_LABELS[type], app.type === type, () => setAppType(index, type))));
+    return m;
+  }
+
+  // Adicionar atalho: a link named "Novo atalho" in the empty place, with its name open to be written
+  function addApp(index) {
+    const app = TOKEN_APPS_LIST[index];
+    Object.assign(app, { name: 'Novo atalho', link: '#', type: 'link', modalText: '' });
+    app.icon = appIconFor('link', index);
+    compactApps();
+    renderApps();
+    renameApp(TOKEN_APPS_LIST.indexOf(app));
+  }
+
+  ctxAdmin = {
+    app(index) {
+      const app = TOKEN_APPS_LIST[index];
+      if (isEmptyPlace(app)) return [[[CTX_ADD, 'Adicionar atalho', () => addApp(index)]]];
+      const full = !TOKEN_APPS_LIST.some((a, i) => i > index && isEmptyPlace(a));
+      return [[[CTX_VIEW, 'Visualizar', () => viewApp(index)], [CTX_EDIT, 'Editar conteúdo', () => window.adminEditApp(index)]],
+        [[CTX_TYPE, 'Tipo', null, false, TYPE_LABELS[app.type] || '', () => typeSub(index)],
+          [CTX_RENAME, 'Renomear', () => renameApp(index), false, 'F2']],
+        [[CTX_DUP, 'Duplicar', () => duplicateApp(index), full], [CTX_DEL, 'Eliminar', () => eliminateApp(index)]]];
+    },
+    title: id => [[[CTX_RENAME, 'Renomear', () => renameTitle(id)]]]
+  };
+
+  window.adminAddApp = addApp;
+  // The right click on the free area of the card of the shortcuts, in the admin mode: Adicionar atalho, in the first
+  // empty place; with the 70 places full, the item is off (D-0045)
+  if ($('view-apps')) $('view-apps').addEventListener('contextmenu', e => {
+    if (!isAdminMode || e.shiftKey || e.target.closest('.app-block, input, textarea, select, button, a')) return;
     e.preventDefault();
-    const index = parseInt(block.dataset.index, 10);
-    let x = e.clientX, y = e.clientY;
-    if (!x && !y) {
-      // the key of the menu: the menu opens under the shortcut
-      const r = block.getBoundingClientRect();
-      x = r.left + r.width / 2;
-      y = r.bottom;
-    }
-    const full = !TOKEN_APPS_LIST.some((a, i) => i > index && isEmptyPlace(a));
-    ctxOpen(x, y, [[CTX_EDIT, 'Editar', () => window.adminEditApp(index)], [CTX_DUP, 'Duplicar', () => duplicateApp(index), full],
-      [CTX_DEL, 'Eliminar', () => eliminateApp(index), isEmptyPlace(TOKEN_APPS_LIST[index])]]);
+    const free = TOKEN_APPS_LIST.findIndex(isEmptyPlace);
+    ctxOpen(...ctxPoint(e, $('view-apps')), [[[CTX_ADD, 'Adicionar atalho', () => addApp(free), free < 0]]]);
   });
+  if ($('app-grid')) {
+    $('app-grid').addEventListener('keydown', e => {
+      const block = e.target.closest('.app-block');
+      if (e.key !== 'F2' || !isAdminMode || !block || block.classList.contains('app-empty')) return;
+      e.preventDefault();
+      renameApp(parseInt(block.dataset.index, 10));
+    });
+  }
+  ['card-1-title', 'card-2-title', 'card-3-title'].forEach(id => {
+    const title = $(id);
+    if (!title) return;
+    title.addEventListener('contextmenu', e => {
+      if (!isAdminMode || e.shiftKey || e.target.closest('input')) return;
+      e.preventDefault();
+      ctxOpen(...ctxPoint(e, title), ctxAdmin.title(id));
+    });
+  });
+
+  // Editar, in Visualizar, in the admin mode: the panel of the shortcut. The button is made here, so the Lite has none
+  (function addEditToView() {
+    const box = document.querySelector('#view-rules .rules-actions');
+    if (!box) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'btn-edit-app';
+    b.className = 'btn-send secondary';
+    b.hidden = true;
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${CTX_EDIT}</svg>`;
+    const l = document.createElement('span');
+    l.textContent = 'Editar';
+    b.append(l);
+    b.addEventListener('click', () => {
+      $('view-rules').classList.remove('active');
+      window.adminEditApp(parseInt(b.dataset.index, 10));
+    });
+    box.append(b);
+  })();
 
   // Eliminar: the shortcut leaves for good, with no window and no undo, as "Eliminar sessão" in the capture-engine. Its place
   // becomes empty (name, link and text go), so it is not a hidden shortcut, and the empty place goes to the end (F-0067)
@@ -5803,7 +6214,7 @@ ${modaisHtml}
     grid.addEventListener('pointerdown', e => {
       if (!isAdminMode || (e.button != null && e.button !== 0)) return;
       const item = e.target.closest('.app-block');
-      if (!item || item.classList.contains('app-empty')) return;
+      if (!item || item.classList.contains('app-empty') || e.target.closest('input')) return; // not from the field of Renomear
       dragEl = item;
       pointerId = e.pointerId;
       startX = lastX = e.clientX;
@@ -5848,10 +6259,12 @@ ${modaisHtml}
 
       const safeLabel = escapeHTML(app.name);
 
-      if (isAdminMode) {
-        clickHandler = `onclick="adminEditApp(${index}); return false;"`;
+      // In the admin mode the click does what it does for everyone, so the admin sees the real behaviour; the edit is in
+      // the right click. The click on the empty place adds a shortcut, and a hidden shortcut does nothing (D-0045)
+      if (isAdminMode && app.type === 'vazio') {
         href = '#'; target = '';
-        if (app.type === 'vazio') style = 'cursor:cell;';
+        clickHandler = isHiddenApp(app) ? `onclick="return false;"` : `onclick="adminAddApp(${index}); return false;"`;
+        if (!isHiddenApp(app)) style = 'cursor:cell;';
       } else {
         if (app.type === 'nova_sessao') {
           clickHandler = `onclick="window.open(window.location.href, '_blank'); return false;"`;
@@ -5861,7 +6274,7 @@ ${modaisHtml}
           href = '#'; target = '';
         } else if (app.type === 'modal_texto') {
           const encodedText = app.modalText || '';
-          clickHandler = `onclick="showModalText('${encodedText}', '${escapeHTML(app.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))}'); return false;"`;
+          clickHandler = `onclick="showModalText('${encodedText}', '${escapeHTML(app.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))}', ${index}); return false;"`;
           href = '#'; target = '';
         } else if (app.type === 'link') {
         } else if (app.type === 'vazio') {
