@@ -1773,12 +1773,12 @@
     display: flex;
     flex-direction: column;
     flex: 1 1 0;
-    min-height: 0;
+    min-height: 100px;
   }
 
   #admin-text-wrap .editor-container {
     flex: 1 1 0;
-    min-height: 140px;
+    min-height: 0;
   }
 
   #admin-text-wrap .editor-body { min-height: 0; }
@@ -2573,6 +2573,13 @@
             </div>
             <div id="admin-modal-texto-editor" contenteditable="true" class="editor-body rich-text-content" aria-label="Texto"></div>
           </div>
+          </div>
+          <div id="admin-click-wrap" hidden>
+            <span class="edit-label" id="admin-click-label">Ao clicar</span>
+            <div class="chips-group" role="radiogroup" aria-labelledby="admin-click-label">
+              <input type="radio" name="app_acao_edit" id="chip_acao_abrir" value="abrir" class="chip-input"><label for="chip_acao_abrir" class="chip-label"><span>Abrir a janela</span></label>
+              <input type="radio" name="app_acao_edit" id="chip_acao_direto" value="direto" class="chip-input"><label for="chip_acao_direto" class="chip-label"><span>Copiar direto</span></label>
+            </div>
           </div>
         </div>
 
@@ -3441,77 +3448,149 @@
   const TOKEN_APP_69_MODAL_TEXT = '';
   const TOKEN_APP_70_MODAL_TEXT = '';
 
+  // What the click on a text does: 'abrir' opens the window, 'direto' copies the text at once (D-0053)
+  const TOKEN_APP_1_ACTION = 'abrir';
+  const TOKEN_APP_2_ACTION = 'abrir';
+  const TOKEN_APP_3_ACTION = 'abrir';
+  const TOKEN_APP_4_ACTION = 'abrir';
+  const TOKEN_APP_5_ACTION = 'abrir';
+  const TOKEN_APP_6_ACTION = 'abrir';
+  const TOKEN_APP_7_ACTION = 'abrir';
+  const TOKEN_APP_8_ACTION = 'abrir';
+  const TOKEN_APP_9_ACTION = 'abrir';
+  const TOKEN_APP_10_ACTION = 'abrir';
+  const TOKEN_APP_11_ACTION = 'abrir';
+  const TOKEN_APP_12_ACTION = 'abrir';
+  const TOKEN_APP_13_ACTION = 'abrir';
+  const TOKEN_APP_14_ACTION = 'abrir';
+  const TOKEN_APP_15_ACTION = 'abrir';
+  const TOKEN_APP_16_ACTION = 'abrir';
+  const TOKEN_APP_17_ACTION = 'abrir';
+  const TOKEN_APP_18_ACTION = 'abrir';
+  const TOKEN_APP_19_ACTION = 'abrir';
+  const TOKEN_APP_20_ACTION = 'abrir';
+  const TOKEN_APP_21_ACTION = 'abrir';
+  const TOKEN_APP_22_ACTION = 'abrir';
+  const TOKEN_APP_23_ACTION = 'abrir';
+  const TOKEN_APP_24_ACTION = 'abrir';
+  const TOKEN_APP_25_ACTION = 'abrir';
+  const TOKEN_APP_26_ACTION = 'abrir';
+  const TOKEN_APP_27_ACTION = 'abrir';
+  const TOKEN_APP_28_ACTION = 'abrir';
+  const TOKEN_APP_29_ACTION = 'abrir';
+  const TOKEN_APP_30_ACTION = 'abrir';
+  const TOKEN_APP_31_ACTION = 'abrir';
+  const TOKEN_APP_32_ACTION = 'abrir';
+  const TOKEN_APP_33_ACTION = 'abrir';
+  const TOKEN_APP_34_ACTION = 'abrir';
+  const TOKEN_APP_35_ACTION = 'abrir';
+  const TOKEN_APP_36_ACTION = 'abrir';
+  const TOKEN_APP_37_ACTION = 'abrir';
+  const TOKEN_APP_38_ACTION = 'abrir';
+  const TOKEN_APP_39_ACTION = 'abrir';
+  const TOKEN_APP_40_ACTION = 'abrir';
+  const TOKEN_APP_41_ACTION = 'abrir';
+  const TOKEN_APP_42_ACTION = 'abrir';
+  const TOKEN_APP_43_ACTION = 'abrir';
+  const TOKEN_APP_44_ACTION = 'abrir';
+  const TOKEN_APP_45_ACTION = 'abrir';
+  const TOKEN_APP_46_ACTION = 'abrir';
+  const TOKEN_APP_47_ACTION = 'abrir';
+  const TOKEN_APP_48_ACTION = 'abrir';
+  const TOKEN_APP_49_ACTION = 'abrir';
+  const TOKEN_APP_50_ACTION = 'abrir';
+  const TOKEN_APP_51_ACTION = 'abrir';
+  const TOKEN_APP_52_ACTION = 'abrir';
+  const TOKEN_APP_53_ACTION = 'abrir';
+  const TOKEN_APP_54_ACTION = 'abrir';
+  const TOKEN_APP_55_ACTION = 'abrir';
+  const TOKEN_APP_56_ACTION = 'abrir';
+  const TOKEN_APP_57_ACTION = 'abrir';
+  const TOKEN_APP_58_ACTION = 'abrir';
+  const TOKEN_APP_59_ACTION = 'abrir';
+  const TOKEN_APP_60_ACTION = 'abrir';
+  const TOKEN_APP_61_ACTION = 'abrir';
+  const TOKEN_APP_62_ACTION = 'abrir';
+  const TOKEN_APP_63_ACTION = 'abrir';
+  const TOKEN_APP_64_ACTION = 'abrir';
+  const TOKEN_APP_65_ACTION = 'abrir';
+  const TOKEN_APP_66_ACTION = 'abrir';
+  const TOKEN_APP_67_ACTION = 'abrir';
+  const TOKEN_APP_68_ACTION = 'abrir';
+  const TOKEN_APP_69_ACTION = 'abrir';
+  const TOKEN_APP_70_ACTION = 'abrir';
+
   const TOKEN_APPS_LIST = [
-    { name: TOKEN_APP_1_NAME, link: TOKEN_APP_1_LINK, type: TOKEN_APP_1_TYPE, icon: TOKEN_APP_1_ICON, modalText: TOKEN_APP_1_MODAL_TEXT },
-    { name: TOKEN_APP_2_NAME, link: TOKEN_APP_2_LINK, type: TOKEN_APP_2_TYPE, icon: TOKEN_APP_2_ICON, modalText: TOKEN_APP_2_MODAL_TEXT },
-    { name: TOKEN_APP_3_NAME, link: TOKEN_APP_3_LINK, type: TOKEN_APP_3_TYPE, icon: TOKEN_APP_3_ICON, modalText: TOKEN_APP_3_MODAL_TEXT },
-    { name: TOKEN_APP_4_NAME, link: TOKEN_APP_4_LINK, type: TOKEN_APP_4_TYPE, icon: TOKEN_APP_4_ICON, modalText: TOKEN_APP_4_MODAL_TEXT },
-    { name: TOKEN_APP_5_NAME, link: TOKEN_APP_5_LINK, type: TOKEN_APP_5_TYPE, icon: TOKEN_APP_5_ICON, modalText: TOKEN_APP_5_MODAL_TEXT },
-    { name: TOKEN_APP_6_NAME, link: TOKEN_APP_6_LINK, type: TOKEN_APP_6_TYPE, icon: TOKEN_APP_6_ICON, modalText: TOKEN_APP_6_MODAL_TEXT },
-    { name: TOKEN_APP_7_NAME, link: TOKEN_APP_7_LINK, type: TOKEN_APP_7_TYPE, icon: TOKEN_APP_7_ICON, modalText: TOKEN_APP_7_MODAL_TEXT },
-    { name: TOKEN_APP_8_NAME, link: TOKEN_APP_8_LINK, type: TOKEN_APP_8_TYPE, icon: TOKEN_APP_8_ICON, modalText: TOKEN_APP_8_MODAL_TEXT },
-    { name: TOKEN_APP_9_NAME, link: TOKEN_APP_9_LINK, type: TOKEN_APP_9_TYPE, icon: TOKEN_APP_9_ICON, modalText: TOKEN_APP_9_MODAL_TEXT },
-    { name: TOKEN_APP_10_NAME, link: TOKEN_APP_10_LINK, type: TOKEN_APP_10_TYPE, icon: TOKEN_APP_10_ICON, modalText: TOKEN_APP_10_MODAL_TEXT },
-    { name: TOKEN_APP_11_NAME, link: TOKEN_APP_11_LINK, type: TOKEN_APP_11_TYPE, icon: TOKEN_APP_11_ICON, modalText: TOKEN_APP_11_MODAL_TEXT },
-    { name: TOKEN_APP_12_NAME, link: TOKEN_APP_12_LINK, type: TOKEN_APP_12_TYPE, icon: TOKEN_APP_12_ICON, modalText: TOKEN_APP_12_MODAL_TEXT },
-    { name: TOKEN_APP_13_NAME, link: TOKEN_APP_13_LINK, type: TOKEN_APP_13_TYPE, icon: TOKEN_APP_13_ICON, modalText: TOKEN_APP_13_MODAL_TEXT },
-    { name: TOKEN_APP_14_NAME, link: TOKEN_APP_14_LINK, type: TOKEN_APP_14_TYPE, icon: TOKEN_APP_14_ICON, modalText: TOKEN_APP_14_MODAL_TEXT },
-    { name: TOKEN_APP_15_NAME, link: TOKEN_APP_15_LINK, type: TOKEN_APP_15_TYPE, icon: TOKEN_APP_15_ICON, modalText: TOKEN_APP_15_MODAL_TEXT },
-    { name: TOKEN_APP_16_NAME, link: TOKEN_APP_16_LINK, type: TOKEN_APP_16_TYPE, icon: TOKEN_APP_16_ICON, modalText: TOKEN_APP_16_MODAL_TEXT },
-    { name: TOKEN_APP_17_NAME, link: TOKEN_APP_17_LINK, type: TOKEN_APP_17_TYPE, icon: TOKEN_APP_17_ICON, modalText: TOKEN_APP_17_MODAL_TEXT },
-    { name: TOKEN_APP_18_NAME, link: TOKEN_APP_18_LINK, type: TOKEN_APP_18_TYPE, icon: TOKEN_APP_18_ICON, modalText: TOKEN_APP_18_MODAL_TEXT },
-    { name: TOKEN_APP_19_NAME, link: TOKEN_APP_19_LINK, type: TOKEN_APP_19_TYPE, icon: TOKEN_APP_19_ICON, modalText: TOKEN_APP_19_MODAL_TEXT },
-    { name: TOKEN_APP_20_NAME, link: TOKEN_APP_20_LINK, type: TOKEN_APP_20_TYPE, icon: TOKEN_APP_20_ICON, modalText: TOKEN_APP_20_MODAL_TEXT },
-    { name: TOKEN_APP_21_NAME, link: TOKEN_APP_21_LINK, type: TOKEN_APP_21_TYPE, icon: TOKEN_APP_21_ICON, modalText: TOKEN_APP_21_MODAL_TEXT },
-    { name: TOKEN_APP_22_NAME, link: TOKEN_APP_22_LINK, type: TOKEN_APP_22_TYPE, icon: TOKEN_APP_22_ICON, modalText: TOKEN_APP_22_MODAL_TEXT },
-    { name: TOKEN_APP_23_NAME, link: TOKEN_APP_23_LINK, type: TOKEN_APP_23_TYPE, icon: TOKEN_APP_23_ICON, modalText: TOKEN_APP_23_MODAL_TEXT },
-    { name: TOKEN_APP_24_NAME, link: TOKEN_APP_24_LINK, type: TOKEN_APP_24_TYPE, icon: TOKEN_APP_24_ICON, modalText: TOKEN_APP_24_MODAL_TEXT },
-    { name: TOKEN_APP_25_NAME, link: TOKEN_APP_25_LINK, type: TOKEN_APP_25_TYPE, icon: TOKEN_APP_25_ICON, modalText: TOKEN_APP_25_MODAL_TEXT },
-    { name: TOKEN_APP_26_NAME, link: TOKEN_APP_26_LINK, type: TOKEN_APP_26_TYPE, icon: TOKEN_APP_26_ICON, modalText: TOKEN_APP_26_MODAL_TEXT },
-    { name: TOKEN_APP_27_NAME, link: TOKEN_APP_27_LINK, type: TOKEN_APP_27_TYPE, icon: TOKEN_APP_27_ICON, modalText: TOKEN_APP_27_MODAL_TEXT },
-    { name: TOKEN_APP_28_NAME, link: TOKEN_APP_28_LINK, type: TOKEN_APP_28_TYPE, icon: TOKEN_APP_28_ICON, modalText: TOKEN_APP_28_MODAL_TEXT },
-    { name: TOKEN_APP_29_NAME, link: TOKEN_APP_29_LINK, type: TOKEN_APP_29_TYPE, icon: TOKEN_APP_29_ICON, modalText: TOKEN_APP_29_MODAL_TEXT },
-    { name: TOKEN_APP_30_NAME, link: TOKEN_APP_30_LINK, type: TOKEN_APP_30_TYPE, icon: TOKEN_APP_30_ICON, modalText: TOKEN_APP_30_MODAL_TEXT },
-    { name: TOKEN_APP_31_NAME, link: TOKEN_APP_31_LINK, type: TOKEN_APP_31_TYPE, icon: TOKEN_APP_31_ICON, modalText: TOKEN_APP_31_MODAL_TEXT },
-    { name: TOKEN_APP_32_NAME, link: TOKEN_APP_32_LINK, type: TOKEN_APP_32_TYPE, icon: TOKEN_APP_32_ICON, modalText: TOKEN_APP_32_MODAL_TEXT },
-    { name: TOKEN_APP_33_NAME, link: TOKEN_APP_33_LINK, type: TOKEN_APP_33_TYPE, icon: TOKEN_APP_33_ICON, modalText: TOKEN_APP_33_MODAL_TEXT },
-    { name: TOKEN_APP_34_NAME, link: TOKEN_APP_34_LINK, type: TOKEN_APP_34_TYPE, icon: TOKEN_APP_34_ICON, modalText: TOKEN_APP_34_MODAL_TEXT },
-    { name: TOKEN_APP_35_NAME, link: TOKEN_APP_35_LINK, type: TOKEN_APP_35_TYPE, icon: TOKEN_APP_35_ICON, modalText: TOKEN_APP_35_MODAL_TEXT },
-    { name: TOKEN_APP_36_NAME, link: TOKEN_APP_36_LINK, type: TOKEN_APP_36_TYPE, icon: TOKEN_APP_36_ICON, modalText: TOKEN_APP_36_MODAL_TEXT },
-    { name: TOKEN_APP_37_NAME, link: TOKEN_APP_37_LINK, type: TOKEN_APP_37_TYPE, icon: TOKEN_APP_37_ICON, modalText: TOKEN_APP_37_MODAL_TEXT },
-    { name: TOKEN_APP_38_NAME, link: TOKEN_APP_38_LINK, type: TOKEN_APP_38_TYPE, icon: TOKEN_APP_38_ICON, modalText: TOKEN_APP_38_MODAL_TEXT },
-    { name: TOKEN_APP_39_NAME, link: TOKEN_APP_39_LINK, type: TOKEN_APP_39_TYPE, icon: TOKEN_APP_39_ICON, modalText: TOKEN_APP_39_MODAL_TEXT },
-    { name: TOKEN_APP_40_NAME, link: TOKEN_APP_40_LINK, type: TOKEN_APP_40_TYPE, icon: TOKEN_APP_40_ICON, modalText: TOKEN_APP_40_MODAL_TEXT },
-    { name: TOKEN_APP_41_NAME, link: TOKEN_APP_41_LINK, type: TOKEN_APP_41_TYPE, icon: TOKEN_APP_41_ICON, modalText: TOKEN_APP_41_MODAL_TEXT },
-    { name: TOKEN_APP_42_NAME, link: TOKEN_APP_42_LINK, type: TOKEN_APP_42_TYPE, icon: TOKEN_APP_42_ICON, modalText: TOKEN_APP_42_MODAL_TEXT },
-    { name: TOKEN_APP_43_NAME, link: TOKEN_APP_43_LINK, type: TOKEN_APP_43_TYPE, icon: TOKEN_APP_43_ICON, modalText: TOKEN_APP_43_MODAL_TEXT },
-    { name: TOKEN_APP_44_NAME, link: TOKEN_APP_44_LINK, type: TOKEN_APP_44_TYPE, icon: TOKEN_APP_44_ICON, modalText: TOKEN_APP_44_MODAL_TEXT },
-    { name: TOKEN_APP_45_NAME, link: TOKEN_APP_45_LINK, type: TOKEN_APP_45_TYPE, icon: TOKEN_APP_45_ICON, modalText: TOKEN_APP_45_MODAL_TEXT },
-    { name: TOKEN_APP_46_NAME, link: TOKEN_APP_46_LINK, type: TOKEN_APP_46_TYPE, icon: TOKEN_APP_46_ICON, modalText: TOKEN_APP_46_MODAL_TEXT },
-    { name: TOKEN_APP_47_NAME, link: TOKEN_APP_47_LINK, type: TOKEN_APP_47_TYPE, icon: TOKEN_APP_47_ICON, modalText: TOKEN_APP_47_MODAL_TEXT },
-    { name: TOKEN_APP_48_NAME, link: TOKEN_APP_48_LINK, type: TOKEN_APP_48_TYPE, icon: TOKEN_APP_48_ICON, modalText: TOKEN_APP_48_MODAL_TEXT },
-    { name: TOKEN_APP_49_NAME, link: TOKEN_APP_49_LINK, type: TOKEN_APP_49_TYPE, icon: TOKEN_APP_49_ICON, modalText: TOKEN_APP_49_MODAL_TEXT },
-    { name: TOKEN_APP_50_NAME, link: TOKEN_APP_50_LINK, type: TOKEN_APP_50_TYPE, icon: TOKEN_APP_50_ICON, modalText: TOKEN_APP_50_MODAL_TEXT },
-    { name: TOKEN_APP_51_NAME, link: TOKEN_APP_51_LINK, type: TOKEN_APP_51_TYPE, icon: TOKEN_APP_51_ICON, modalText: TOKEN_APP_51_MODAL_TEXT },
-    { name: TOKEN_APP_52_NAME, link: TOKEN_APP_52_LINK, type: TOKEN_APP_52_TYPE, icon: TOKEN_APP_52_ICON, modalText: TOKEN_APP_52_MODAL_TEXT },
-    { name: TOKEN_APP_53_NAME, link: TOKEN_APP_53_LINK, type: TOKEN_APP_53_TYPE, icon: TOKEN_APP_53_ICON, modalText: TOKEN_APP_53_MODAL_TEXT },
-    { name: TOKEN_APP_54_NAME, link: TOKEN_APP_54_LINK, type: TOKEN_APP_54_TYPE, icon: TOKEN_APP_54_ICON, modalText: TOKEN_APP_54_MODAL_TEXT },
-    { name: TOKEN_APP_55_NAME, link: TOKEN_APP_55_LINK, type: TOKEN_APP_55_TYPE, icon: TOKEN_APP_55_ICON, modalText: TOKEN_APP_55_MODAL_TEXT },
-    { name: TOKEN_APP_56_NAME, link: TOKEN_APP_56_LINK, type: TOKEN_APP_56_TYPE, icon: TOKEN_APP_56_ICON, modalText: TOKEN_APP_56_MODAL_TEXT },
-    { name: TOKEN_APP_57_NAME, link: TOKEN_APP_57_LINK, type: TOKEN_APP_57_TYPE, icon: TOKEN_APP_57_ICON, modalText: TOKEN_APP_57_MODAL_TEXT },
-    { name: TOKEN_APP_58_NAME, link: TOKEN_APP_58_LINK, type: TOKEN_APP_58_TYPE, icon: TOKEN_APP_58_ICON, modalText: TOKEN_APP_58_MODAL_TEXT },
-    { name: TOKEN_APP_59_NAME, link: TOKEN_APP_59_LINK, type: TOKEN_APP_59_TYPE, icon: TOKEN_APP_59_ICON, modalText: TOKEN_APP_59_MODAL_TEXT },
-    { name: TOKEN_APP_60_NAME, link: TOKEN_APP_60_LINK, type: TOKEN_APP_60_TYPE, icon: TOKEN_APP_60_ICON, modalText: TOKEN_APP_60_MODAL_TEXT },
-    { name: TOKEN_APP_61_NAME, link: TOKEN_APP_61_LINK, type: TOKEN_APP_61_TYPE, icon: TOKEN_APP_61_ICON, modalText: TOKEN_APP_61_MODAL_TEXT },
-    { name: TOKEN_APP_62_NAME, link: TOKEN_APP_62_LINK, type: TOKEN_APP_62_TYPE, icon: TOKEN_APP_62_ICON, modalText: TOKEN_APP_62_MODAL_TEXT },
-    { name: TOKEN_APP_63_NAME, link: TOKEN_APP_63_LINK, type: TOKEN_APP_63_TYPE, icon: TOKEN_APP_63_ICON, modalText: TOKEN_APP_63_MODAL_TEXT },
-    { name: TOKEN_APP_64_NAME, link: TOKEN_APP_64_LINK, type: TOKEN_APP_64_TYPE, icon: TOKEN_APP_64_ICON, modalText: TOKEN_APP_64_MODAL_TEXT },
-    { name: TOKEN_APP_65_NAME, link: TOKEN_APP_65_LINK, type: TOKEN_APP_65_TYPE, icon: TOKEN_APP_65_ICON, modalText: TOKEN_APP_65_MODAL_TEXT },
-    { name: TOKEN_APP_66_NAME, link: TOKEN_APP_66_LINK, type: TOKEN_APP_66_TYPE, icon: TOKEN_APP_66_ICON, modalText: TOKEN_APP_66_MODAL_TEXT },
-    { name: TOKEN_APP_67_NAME, link: TOKEN_APP_67_LINK, type: TOKEN_APP_67_TYPE, icon: TOKEN_APP_67_ICON, modalText: TOKEN_APP_67_MODAL_TEXT },
-    { name: TOKEN_APP_68_NAME, link: TOKEN_APP_68_LINK, type: TOKEN_APP_68_TYPE, icon: TOKEN_APP_68_ICON, modalText: TOKEN_APP_68_MODAL_TEXT },
-    { name: TOKEN_APP_69_NAME, link: TOKEN_APP_69_LINK, type: TOKEN_APP_69_TYPE, icon: TOKEN_APP_69_ICON, modalText: TOKEN_APP_69_MODAL_TEXT },
-    { name: TOKEN_APP_70_NAME, link: TOKEN_APP_70_LINK, type: TOKEN_APP_70_TYPE, icon: TOKEN_APP_70_ICON, modalText: TOKEN_APP_70_MODAL_TEXT }
+    { name: TOKEN_APP_1_NAME, link: TOKEN_APP_1_LINK, type: TOKEN_APP_1_TYPE, icon: TOKEN_APP_1_ICON, modalText: TOKEN_APP_1_MODAL_TEXT, action: TOKEN_APP_1_ACTION },
+    { name: TOKEN_APP_2_NAME, link: TOKEN_APP_2_LINK, type: TOKEN_APP_2_TYPE, icon: TOKEN_APP_2_ICON, modalText: TOKEN_APP_2_MODAL_TEXT, action: TOKEN_APP_2_ACTION },
+    { name: TOKEN_APP_3_NAME, link: TOKEN_APP_3_LINK, type: TOKEN_APP_3_TYPE, icon: TOKEN_APP_3_ICON, modalText: TOKEN_APP_3_MODAL_TEXT, action: TOKEN_APP_3_ACTION },
+    { name: TOKEN_APP_4_NAME, link: TOKEN_APP_4_LINK, type: TOKEN_APP_4_TYPE, icon: TOKEN_APP_4_ICON, modalText: TOKEN_APP_4_MODAL_TEXT, action: TOKEN_APP_4_ACTION },
+    { name: TOKEN_APP_5_NAME, link: TOKEN_APP_5_LINK, type: TOKEN_APP_5_TYPE, icon: TOKEN_APP_5_ICON, modalText: TOKEN_APP_5_MODAL_TEXT, action: TOKEN_APP_5_ACTION },
+    { name: TOKEN_APP_6_NAME, link: TOKEN_APP_6_LINK, type: TOKEN_APP_6_TYPE, icon: TOKEN_APP_6_ICON, modalText: TOKEN_APP_6_MODAL_TEXT, action: TOKEN_APP_6_ACTION },
+    { name: TOKEN_APP_7_NAME, link: TOKEN_APP_7_LINK, type: TOKEN_APP_7_TYPE, icon: TOKEN_APP_7_ICON, modalText: TOKEN_APP_7_MODAL_TEXT, action: TOKEN_APP_7_ACTION },
+    { name: TOKEN_APP_8_NAME, link: TOKEN_APP_8_LINK, type: TOKEN_APP_8_TYPE, icon: TOKEN_APP_8_ICON, modalText: TOKEN_APP_8_MODAL_TEXT, action: TOKEN_APP_8_ACTION },
+    { name: TOKEN_APP_9_NAME, link: TOKEN_APP_9_LINK, type: TOKEN_APP_9_TYPE, icon: TOKEN_APP_9_ICON, modalText: TOKEN_APP_9_MODAL_TEXT, action: TOKEN_APP_9_ACTION },
+    { name: TOKEN_APP_10_NAME, link: TOKEN_APP_10_LINK, type: TOKEN_APP_10_TYPE, icon: TOKEN_APP_10_ICON, modalText: TOKEN_APP_10_MODAL_TEXT, action: TOKEN_APP_10_ACTION },
+    { name: TOKEN_APP_11_NAME, link: TOKEN_APP_11_LINK, type: TOKEN_APP_11_TYPE, icon: TOKEN_APP_11_ICON, modalText: TOKEN_APP_11_MODAL_TEXT, action: TOKEN_APP_11_ACTION },
+    { name: TOKEN_APP_12_NAME, link: TOKEN_APP_12_LINK, type: TOKEN_APP_12_TYPE, icon: TOKEN_APP_12_ICON, modalText: TOKEN_APP_12_MODAL_TEXT, action: TOKEN_APP_12_ACTION },
+    { name: TOKEN_APP_13_NAME, link: TOKEN_APP_13_LINK, type: TOKEN_APP_13_TYPE, icon: TOKEN_APP_13_ICON, modalText: TOKEN_APP_13_MODAL_TEXT, action: TOKEN_APP_13_ACTION },
+    { name: TOKEN_APP_14_NAME, link: TOKEN_APP_14_LINK, type: TOKEN_APP_14_TYPE, icon: TOKEN_APP_14_ICON, modalText: TOKEN_APP_14_MODAL_TEXT, action: TOKEN_APP_14_ACTION },
+    { name: TOKEN_APP_15_NAME, link: TOKEN_APP_15_LINK, type: TOKEN_APP_15_TYPE, icon: TOKEN_APP_15_ICON, modalText: TOKEN_APP_15_MODAL_TEXT, action: TOKEN_APP_15_ACTION },
+    { name: TOKEN_APP_16_NAME, link: TOKEN_APP_16_LINK, type: TOKEN_APP_16_TYPE, icon: TOKEN_APP_16_ICON, modalText: TOKEN_APP_16_MODAL_TEXT, action: TOKEN_APP_16_ACTION },
+    { name: TOKEN_APP_17_NAME, link: TOKEN_APP_17_LINK, type: TOKEN_APP_17_TYPE, icon: TOKEN_APP_17_ICON, modalText: TOKEN_APP_17_MODAL_TEXT, action: TOKEN_APP_17_ACTION },
+    { name: TOKEN_APP_18_NAME, link: TOKEN_APP_18_LINK, type: TOKEN_APP_18_TYPE, icon: TOKEN_APP_18_ICON, modalText: TOKEN_APP_18_MODAL_TEXT, action: TOKEN_APP_18_ACTION },
+    { name: TOKEN_APP_19_NAME, link: TOKEN_APP_19_LINK, type: TOKEN_APP_19_TYPE, icon: TOKEN_APP_19_ICON, modalText: TOKEN_APP_19_MODAL_TEXT, action: TOKEN_APP_19_ACTION },
+    { name: TOKEN_APP_20_NAME, link: TOKEN_APP_20_LINK, type: TOKEN_APP_20_TYPE, icon: TOKEN_APP_20_ICON, modalText: TOKEN_APP_20_MODAL_TEXT, action: TOKEN_APP_20_ACTION },
+    { name: TOKEN_APP_21_NAME, link: TOKEN_APP_21_LINK, type: TOKEN_APP_21_TYPE, icon: TOKEN_APP_21_ICON, modalText: TOKEN_APP_21_MODAL_TEXT, action: TOKEN_APP_21_ACTION },
+    { name: TOKEN_APP_22_NAME, link: TOKEN_APP_22_LINK, type: TOKEN_APP_22_TYPE, icon: TOKEN_APP_22_ICON, modalText: TOKEN_APP_22_MODAL_TEXT, action: TOKEN_APP_22_ACTION },
+    { name: TOKEN_APP_23_NAME, link: TOKEN_APP_23_LINK, type: TOKEN_APP_23_TYPE, icon: TOKEN_APP_23_ICON, modalText: TOKEN_APP_23_MODAL_TEXT, action: TOKEN_APP_23_ACTION },
+    { name: TOKEN_APP_24_NAME, link: TOKEN_APP_24_LINK, type: TOKEN_APP_24_TYPE, icon: TOKEN_APP_24_ICON, modalText: TOKEN_APP_24_MODAL_TEXT, action: TOKEN_APP_24_ACTION },
+    { name: TOKEN_APP_25_NAME, link: TOKEN_APP_25_LINK, type: TOKEN_APP_25_TYPE, icon: TOKEN_APP_25_ICON, modalText: TOKEN_APP_25_MODAL_TEXT, action: TOKEN_APP_25_ACTION },
+    { name: TOKEN_APP_26_NAME, link: TOKEN_APP_26_LINK, type: TOKEN_APP_26_TYPE, icon: TOKEN_APP_26_ICON, modalText: TOKEN_APP_26_MODAL_TEXT, action: TOKEN_APP_26_ACTION },
+    { name: TOKEN_APP_27_NAME, link: TOKEN_APP_27_LINK, type: TOKEN_APP_27_TYPE, icon: TOKEN_APP_27_ICON, modalText: TOKEN_APP_27_MODAL_TEXT, action: TOKEN_APP_27_ACTION },
+    { name: TOKEN_APP_28_NAME, link: TOKEN_APP_28_LINK, type: TOKEN_APP_28_TYPE, icon: TOKEN_APP_28_ICON, modalText: TOKEN_APP_28_MODAL_TEXT, action: TOKEN_APP_28_ACTION },
+    { name: TOKEN_APP_29_NAME, link: TOKEN_APP_29_LINK, type: TOKEN_APP_29_TYPE, icon: TOKEN_APP_29_ICON, modalText: TOKEN_APP_29_MODAL_TEXT, action: TOKEN_APP_29_ACTION },
+    { name: TOKEN_APP_30_NAME, link: TOKEN_APP_30_LINK, type: TOKEN_APP_30_TYPE, icon: TOKEN_APP_30_ICON, modalText: TOKEN_APP_30_MODAL_TEXT, action: TOKEN_APP_30_ACTION },
+    { name: TOKEN_APP_31_NAME, link: TOKEN_APP_31_LINK, type: TOKEN_APP_31_TYPE, icon: TOKEN_APP_31_ICON, modalText: TOKEN_APP_31_MODAL_TEXT, action: TOKEN_APP_31_ACTION },
+    { name: TOKEN_APP_32_NAME, link: TOKEN_APP_32_LINK, type: TOKEN_APP_32_TYPE, icon: TOKEN_APP_32_ICON, modalText: TOKEN_APP_32_MODAL_TEXT, action: TOKEN_APP_32_ACTION },
+    { name: TOKEN_APP_33_NAME, link: TOKEN_APP_33_LINK, type: TOKEN_APP_33_TYPE, icon: TOKEN_APP_33_ICON, modalText: TOKEN_APP_33_MODAL_TEXT, action: TOKEN_APP_33_ACTION },
+    { name: TOKEN_APP_34_NAME, link: TOKEN_APP_34_LINK, type: TOKEN_APP_34_TYPE, icon: TOKEN_APP_34_ICON, modalText: TOKEN_APP_34_MODAL_TEXT, action: TOKEN_APP_34_ACTION },
+    { name: TOKEN_APP_35_NAME, link: TOKEN_APP_35_LINK, type: TOKEN_APP_35_TYPE, icon: TOKEN_APP_35_ICON, modalText: TOKEN_APP_35_MODAL_TEXT, action: TOKEN_APP_35_ACTION },
+    { name: TOKEN_APP_36_NAME, link: TOKEN_APP_36_LINK, type: TOKEN_APP_36_TYPE, icon: TOKEN_APP_36_ICON, modalText: TOKEN_APP_36_MODAL_TEXT, action: TOKEN_APP_36_ACTION },
+    { name: TOKEN_APP_37_NAME, link: TOKEN_APP_37_LINK, type: TOKEN_APP_37_TYPE, icon: TOKEN_APP_37_ICON, modalText: TOKEN_APP_37_MODAL_TEXT, action: TOKEN_APP_37_ACTION },
+    { name: TOKEN_APP_38_NAME, link: TOKEN_APP_38_LINK, type: TOKEN_APP_38_TYPE, icon: TOKEN_APP_38_ICON, modalText: TOKEN_APP_38_MODAL_TEXT, action: TOKEN_APP_38_ACTION },
+    { name: TOKEN_APP_39_NAME, link: TOKEN_APP_39_LINK, type: TOKEN_APP_39_TYPE, icon: TOKEN_APP_39_ICON, modalText: TOKEN_APP_39_MODAL_TEXT, action: TOKEN_APP_39_ACTION },
+    { name: TOKEN_APP_40_NAME, link: TOKEN_APP_40_LINK, type: TOKEN_APP_40_TYPE, icon: TOKEN_APP_40_ICON, modalText: TOKEN_APP_40_MODAL_TEXT, action: TOKEN_APP_40_ACTION },
+    { name: TOKEN_APP_41_NAME, link: TOKEN_APP_41_LINK, type: TOKEN_APP_41_TYPE, icon: TOKEN_APP_41_ICON, modalText: TOKEN_APP_41_MODAL_TEXT, action: TOKEN_APP_41_ACTION },
+    { name: TOKEN_APP_42_NAME, link: TOKEN_APP_42_LINK, type: TOKEN_APP_42_TYPE, icon: TOKEN_APP_42_ICON, modalText: TOKEN_APP_42_MODAL_TEXT, action: TOKEN_APP_42_ACTION },
+    { name: TOKEN_APP_43_NAME, link: TOKEN_APP_43_LINK, type: TOKEN_APP_43_TYPE, icon: TOKEN_APP_43_ICON, modalText: TOKEN_APP_43_MODAL_TEXT, action: TOKEN_APP_43_ACTION },
+    { name: TOKEN_APP_44_NAME, link: TOKEN_APP_44_LINK, type: TOKEN_APP_44_TYPE, icon: TOKEN_APP_44_ICON, modalText: TOKEN_APP_44_MODAL_TEXT, action: TOKEN_APP_44_ACTION },
+    { name: TOKEN_APP_45_NAME, link: TOKEN_APP_45_LINK, type: TOKEN_APP_45_TYPE, icon: TOKEN_APP_45_ICON, modalText: TOKEN_APP_45_MODAL_TEXT, action: TOKEN_APP_45_ACTION },
+    { name: TOKEN_APP_46_NAME, link: TOKEN_APP_46_LINK, type: TOKEN_APP_46_TYPE, icon: TOKEN_APP_46_ICON, modalText: TOKEN_APP_46_MODAL_TEXT, action: TOKEN_APP_46_ACTION },
+    { name: TOKEN_APP_47_NAME, link: TOKEN_APP_47_LINK, type: TOKEN_APP_47_TYPE, icon: TOKEN_APP_47_ICON, modalText: TOKEN_APP_47_MODAL_TEXT, action: TOKEN_APP_47_ACTION },
+    { name: TOKEN_APP_48_NAME, link: TOKEN_APP_48_LINK, type: TOKEN_APP_48_TYPE, icon: TOKEN_APP_48_ICON, modalText: TOKEN_APP_48_MODAL_TEXT, action: TOKEN_APP_48_ACTION },
+    { name: TOKEN_APP_49_NAME, link: TOKEN_APP_49_LINK, type: TOKEN_APP_49_TYPE, icon: TOKEN_APP_49_ICON, modalText: TOKEN_APP_49_MODAL_TEXT, action: TOKEN_APP_49_ACTION },
+    { name: TOKEN_APP_50_NAME, link: TOKEN_APP_50_LINK, type: TOKEN_APP_50_TYPE, icon: TOKEN_APP_50_ICON, modalText: TOKEN_APP_50_MODAL_TEXT, action: TOKEN_APP_50_ACTION },
+    { name: TOKEN_APP_51_NAME, link: TOKEN_APP_51_LINK, type: TOKEN_APP_51_TYPE, icon: TOKEN_APP_51_ICON, modalText: TOKEN_APP_51_MODAL_TEXT, action: TOKEN_APP_51_ACTION },
+    { name: TOKEN_APP_52_NAME, link: TOKEN_APP_52_LINK, type: TOKEN_APP_52_TYPE, icon: TOKEN_APP_52_ICON, modalText: TOKEN_APP_52_MODAL_TEXT, action: TOKEN_APP_52_ACTION },
+    { name: TOKEN_APP_53_NAME, link: TOKEN_APP_53_LINK, type: TOKEN_APP_53_TYPE, icon: TOKEN_APP_53_ICON, modalText: TOKEN_APP_53_MODAL_TEXT, action: TOKEN_APP_53_ACTION },
+    { name: TOKEN_APP_54_NAME, link: TOKEN_APP_54_LINK, type: TOKEN_APP_54_TYPE, icon: TOKEN_APP_54_ICON, modalText: TOKEN_APP_54_MODAL_TEXT, action: TOKEN_APP_54_ACTION },
+    { name: TOKEN_APP_55_NAME, link: TOKEN_APP_55_LINK, type: TOKEN_APP_55_TYPE, icon: TOKEN_APP_55_ICON, modalText: TOKEN_APP_55_MODAL_TEXT, action: TOKEN_APP_55_ACTION },
+    { name: TOKEN_APP_56_NAME, link: TOKEN_APP_56_LINK, type: TOKEN_APP_56_TYPE, icon: TOKEN_APP_56_ICON, modalText: TOKEN_APP_56_MODAL_TEXT, action: TOKEN_APP_56_ACTION },
+    { name: TOKEN_APP_57_NAME, link: TOKEN_APP_57_LINK, type: TOKEN_APP_57_TYPE, icon: TOKEN_APP_57_ICON, modalText: TOKEN_APP_57_MODAL_TEXT, action: TOKEN_APP_57_ACTION },
+    { name: TOKEN_APP_58_NAME, link: TOKEN_APP_58_LINK, type: TOKEN_APP_58_TYPE, icon: TOKEN_APP_58_ICON, modalText: TOKEN_APP_58_MODAL_TEXT, action: TOKEN_APP_58_ACTION },
+    { name: TOKEN_APP_59_NAME, link: TOKEN_APP_59_LINK, type: TOKEN_APP_59_TYPE, icon: TOKEN_APP_59_ICON, modalText: TOKEN_APP_59_MODAL_TEXT, action: TOKEN_APP_59_ACTION },
+    { name: TOKEN_APP_60_NAME, link: TOKEN_APP_60_LINK, type: TOKEN_APP_60_TYPE, icon: TOKEN_APP_60_ICON, modalText: TOKEN_APP_60_MODAL_TEXT, action: TOKEN_APP_60_ACTION },
+    { name: TOKEN_APP_61_NAME, link: TOKEN_APP_61_LINK, type: TOKEN_APP_61_TYPE, icon: TOKEN_APP_61_ICON, modalText: TOKEN_APP_61_MODAL_TEXT, action: TOKEN_APP_61_ACTION },
+    { name: TOKEN_APP_62_NAME, link: TOKEN_APP_62_LINK, type: TOKEN_APP_62_TYPE, icon: TOKEN_APP_62_ICON, modalText: TOKEN_APP_62_MODAL_TEXT, action: TOKEN_APP_62_ACTION },
+    { name: TOKEN_APP_63_NAME, link: TOKEN_APP_63_LINK, type: TOKEN_APP_63_TYPE, icon: TOKEN_APP_63_ICON, modalText: TOKEN_APP_63_MODAL_TEXT, action: TOKEN_APP_63_ACTION },
+    { name: TOKEN_APP_64_NAME, link: TOKEN_APP_64_LINK, type: TOKEN_APP_64_TYPE, icon: TOKEN_APP_64_ICON, modalText: TOKEN_APP_64_MODAL_TEXT, action: TOKEN_APP_64_ACTION },
+    { name: TOKEN_APP_65_NAME, link: TOKEN_APP_65_LINK, type: TOKEN_APP_65_TYPE, icon: TOKEN_APP_65_ICON, modalText: TOKEN_APP_65_MODAL_TEXT, action: TOKEN_APP_65_ACTION },
+    { name: TOKEN_APP_66_NAME, link: TOKEN_APP_66_LINK, type: TOKEN_APP_66_TYPE, icon: TOKEN_APP_66_ICON, modalText: TOKEN_APP_66_MODAL_TEXT, action: TOKEN_APP_66_ACTION },
+    { name: TOKEN_APP_67_NAME, link: TOKEN_APP_67_LINK, type: TOKEN_APP_67_TYPE, icon: TOKEN_APP_67_ICON, modalText: TOKEN_APP_67_MODAL_TEXT, action: TOKEN_APP_67_ACTION },
+    { name: TOKEN_APP_68_NAME, link: TOKEN_APP_68_LINK, type: TOKEN_APP_68_TYPE, icon: TOKEN_APP_68_ICON, modalText: TOKEN_APP_68_MODAL_TEXT, action: TOKEN_APP_68_ACTION },
+    { name: TOKEN_APP_69_NAME, link: TOKEN_APP_69_LINK, type: TOKEN_APP_69_TYPE, icon: TOKEN_APP_69_ICON, modalText: TOKEN_APP_69_MODAL_TEXT, action: TOKEN_APP_69_ACTION },
+    { name: TOKEN_APP_70_NAME, link: TOKEN_APP_70_LINK, type: TOKEN_APP_70_TYPE, icon: TOKEN_APP_70_ICON, modalText: TOKEN_APP_70_MODAL_TEXT, action: TOKEN_APP_70_ACTION }
   ];
   // The chosen icon of each shortcut (D-0046): a key of APP_ICONS, or '' for the default of its type. A token equal to the
   // default is the default; an old copy with ICON_GLOBE on its first link keeps the globe, now as a chosen icon
@@ -3916,26 +3995,27 @@
     setTimeout(() => hint.classList.remove('error-shake'), 2000);
   }
 
+  // "Copiado!" on the shortcut, for a moment
+  function showCopied(el) {
+    const iconDiv = el.querySelector('.app-icon');
+    const label = el.querySelector('.app-label');
+    const originalText = label.innerText;
+    label.innerText = "Copiado!";
+    label.style.fontWeight = "600";
+    iconDiv.style.background = '#22c55e';
+    iconDiv.style.borderColor = '#22c55e';
+    iconDiv.style.color = '#fff';
+    iconDiv.style.transition = 'all var(--duration-moderate-02) ease';
+    setTimeout(() => {
+      label.innerText = originalText;
+      label.style.fontWeight = "400";
+      iconDiv.style.background = '';
+      iconDiv.style.borderColor = '';
+      iconDiv.style.color = '';
+    }, 1500);
+  }
   function copyLink(path, el) {
-    const doFeedback = () => {
-      const iconDiv = el.querySelector('.app-icon');
-      const label = el.querySelector('.app-label');
-      const originalText = label.innerText;
-      label.innerText = "Copiado!";
-      label.style.fontWeight = "600";
-      iconDiv.style.background = '#22c55e';
-      iconDiv.style.borderColor = '#22c55e';
-      iconDiv.style.color = '#fff';
-      iconDiv.style.transition = 'all var(--duration-moderate-02) ease';
-      setTimeout(() => {
-        label.innerText = originalText;
-        label.style.fontWeight = "400";
-        iconDiv.style.background = '';
-        iconDiv.style.borderColor = '';
-        iconDiv.style.color = '';
-      }, 1500);
-    };
-
+    const doFeedback = () => showCopied(el);
     if (navigator.clipboard && window.ClipboardItem) {
       navigator.clipboard.writeText(path).then(doFeedback).catch(() => alert("Erro ao copiar caminho seguro!"));
     } else {
@@ -3951,6 +4031,34 @@
   window.copyLink = copyLink; // Expor para onclick inline (IIFE scope fix)
   // Copiar by the number of the shortcut: a path or a text of several lines does not go inside the onclick (D-0052)
   window.copyApp = (index, el) => copyLink(TOKEN_APPS_LIST[index].link, el);
+  // Texto with "Copiar direto" (D-0053): the click copies the formatted text, with the lines as the window copies them
+  window.copyAppText = function(index, el) {
+    const box = document.createElement('div');
+    box.appendChild(sanitizeHTML(normalizeHTML(decodeModalContent(TOKEN_APPS_LIST[index].modalText || ''))));
+    const lines = textLines(box);
+    const html = linesHTML(lines, true), plain = lines.map(l => l.text).join('\n');
+    const fail = () => alert('Erro ao copiar o texto.');
+    const bySelection = () => {
+      // a page opened from the disk has no clipboard API: the text is selected off the screen and copied
+      const area = document.createElement('div');
+      area.style.cssText = 'position:fixed; left:-9999px; top:0;';
+      area.appendChild(sanitizeHTML(html));
+      document.body.appendChild(area);
+      const range = document.createRange();
+      range.selectNodeContents(area);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      area.remove();
+      if (ok) showCopied(el); else fail();
+    };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })])
+        .then(() => showCopied(el)).catch(bySelection);
+    } else bySelection();
+  };
 
   function toggleView() {
     const isHistory = $('view-history').classList.contains('active');
@@ -5391,6 +5499,7 @@
     $('admin-link-label').textContent = tipo === 'copiar' ? 'Caminho ou texto' : 'Endereço';
     $('admin-link-label').htmlFor = tipo === 'copiar' ? 'admin-input-text' : 'admin-input-link';
     $('admin-text-wrap').hidden = tipo !== 'modal_texto';
+    $('admin-click-wrap').hidden = tipo !== 'modal_texto';
   }
   // The plain text of the editor, line by line
   function editorPlain() {
@@ -5431,6 +5540,7 @@
     $('admin-input-text').value = app.type === 'copiar' ? app.link : '';
     $('admin-behavior-wrap').hidden = false;
 
+    $(app.action === 'direto' ? 'chip_acao_direto' : 'chip_acao_abrir').checked = true;
     const chipToSelect = document.querySelector(`input[name="app_tipo_edit"][value="${app.type}"]`);
     if (chipToSelect) chipToSelect.checked = true;
     const editor = $('admin-modal-texto-editor');
@@ -5476,6 +5586,7 @@
       const keptLink = newTipo === 'link' ? newLink : newTipo === 'copiar' ? $('admin-input-text').value.trim() : '';
 
       app.name = newName || 'Vazio'; app.link = keptLink; app.type = newTipo; app.modalText = newModalText;
+      app.action = newTipo === 'modal_texto' && $('chip_acao_direto').checked ? 'direto' : 'abrir'; // D-0053
       appModalTexts[currentEditingIndex] = newModalText;
 
       app.icon = appIcon(app);
@@ -5504,7 +5615,7 @@
     return {
       format: CONFIG_FORMAT, version: badge ? badge.textContent.trim() : '', fields, colors: Object.assign({}, sysColors),
       portal: btnPortalLink ? btnPortalLink.getAttribute('href') || '' : TOKEN_PORTAL_LINK,
-      apps: TOKEN_APPS_LIST.map(app => ({ name: app.name, link: app.link, type: app.type, icon: app.iconKey || '',
+      apps: TOKEN_APPS_LIST.map(app => ({ name: app.name, link: app.link, type: app.type, icon: app.iconKey || '', action: app.action === 'direto' ? 'direto' : 'abrir',
         text: app.modalText ? sanitizeHTMLToString(decodeModalContent(app.modalText)) : '' }))
     };
   }
@@ -5557,6 +5668,7 @@
       appModalTexts[i] = app.modalText;
       app.iconKey = typeof item.icon === 'string' && Object.prototype.hasOwnProperty.call(APP_ICONS, item.icon) ? item.icon : '';
       app.icon = appIcon(app);
+      app.action = item.action === 'direto' ? 'direto' : 'abrir'; // a file without the key opens the window (D-0053)
     });
     renderApps();
     return missing;
@@ -5632,7 +5744,7 @@
     TOKEN_APPS_LIST.forEach((app, i) => {
       let linkDisplay = `<td class="val"><code>${escapeHTML(app.link)}</code></td>`;
       if (app.type === 'modal_texto') {
-        linkDisplay = '<td class="info">O texto está abaixo</td>';
+        linkDisplay = `<td class="info">O texto está abaixo${app.action === 'direto' ? '; o clique copia direto' : ''}</td>`;
         let txt = '';
         if (app.modalText) {
           try { txt = decodeURIComponent(escape(atob(app.modalText))); } catch(e) { txt = app.modalText; }
@@ -5892,6 +6004,7 @@ ${modaisHtml}
           new RegExp(`const TOKEN_APP_${id}_MODAL_TEXT = '.*?';`),
           () => `const TOKEN_APP_${id}_MODAL_TEXT = '${base64Content}';`
         );
+        newHTML = newHTML.replace(new RegExp(`const TOKEN_APP_${id}_ACTION = '.*?';`), () => `const TOKEN_APP_${id}_ACTION = '${app.action === 'direto' ? 'direto' : 'abrir'}';`);
         
         // the constant of the chosen icon, or the default of the type; an empty place and an old Nova sessão have their own
         let iconConst = app.iconKey && Object.prototype.hasOwnProperty.call(APP_ICONS, app.iconKey) ? APP_ICONS[app.iconKey][2]
@@ -6479,6 +6592,9 @@ ${modaisHtml}
           href = '#'; target = '';
         } else if (app.type === 'copiar') {
           clickHandler = `onclick="copyApp(${index}, this); return false;"`;
+          href = '#'; target = '';
+        } else if (app.type === 'modal_texto' && app.action === 'direto') {
+          clickHandler = `onclick="copyAppText(${index}, this); return false;"`;
           href = '#'; target = '';
         } else if (app.type === 'modal_texto') {
           const encodedText = app.modalText || '';

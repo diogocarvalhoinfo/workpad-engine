@@ -240,6 +240,7 @@ Os 5 tokens repetem-se para cada atalho, de `N` = 1 a 70, e são editados ao cli
 | `TOKEN_APP_N_TYPE` | `string` | O que o clique faz: `'link'`, `'copiar'`, `'modal_texto'` ou `'vazio'` (o lugar vazio); `'nova_sessao'` e o `'vazio'` com nome são de cópias antigas |
 | `TOKEN_APP_N_ICON` | `string` | O ícone: a constante de um dos 16 do `APP_ICONS` (como `ICON_FOLDER`), a do tipo (`ICON_LINK`, `ICON_COPY`, `ICON_MODAL`) ou a do lugar vazio (`ICON_EMPTY`) |
 | `TOKEN_APP_N_MODAL_TEXT` | `string` | O texto formatado do tipo `'modal_texto'`, em Base64 |
+| `TOKEN_APP_N_ACTION` | `string` | O clique no tipo `'modal_texto'`: `'abrir'` abre a janela, `'direto'` copia o texto |
 
 | Tipo | O que o clique faz |
 |---|---|

@@ -417,7 +417,7 @@ workpad-engine.html
     └── exportFile()      → grava a cópia "Administrador" ou a "Lite"
 ```
 
-A configuração são 47 tokens principais + 350 tokens de apps, 5 para cada um dos 70 atalhos. Os blocos que cada cópia remove ficam entre marcadores de comentário, e as regras deles estão no `AGENTS.md`.
+A configuração são 47 tokens principais + 420 tokens de apps, 6 para cada um dos 70 atalhos. Os blocos que cada cópia remove ficam entre marcadores de comentário, e as regras deles estão no `AGENTS.md`.
 
 ### Componentes
 
