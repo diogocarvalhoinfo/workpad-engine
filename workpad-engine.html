@@ -357,7 +357,7 @@
   }
 
   /* compact mode, only when the height is short */
-  @media (height <= 43.75rem) and (width >= 56.3125rem) {
+  @media (height <= 40rem) and (width >= 56.3125rem) {
     #top-bar {
       padding: calc(var(--spacing) * 3) calc(var(--spacing) * 16) calc(var(--spacing) * 1);
       min-height: 48px;
@@ -1897,7 +1897,7 @@
     flex: 1;
   }
 
-  @media (height <= 43.75rem) and (width >= 56.3125rem) {
+  @media (height <= 40rem) and (width >= 56.3125rem) {
     #brand-logo, #brand-logo svg {
       width: 32px;
       height: 32px;
@@ -1984,7 +1984,7 @@
 
   /* compact mode: less vertical space, as the capture-engine does in its panels; the fields and the buttons follow
      the height of the screen, and the shortcuts shrink to 48 px with the name in 12 px */
-  @media (height <= 43.75rem) and (width >= 56.3125rem) {
+  @media (height <= 40rem) and (width >= 56.3125rem) {
     .card > .header { padding-top: clamp(calc(var(--spacing) * 3), calc(2.6vh / var(--app-zoom)), calc(var(--spacing) * 4)); }
 
     .card > .card-body {
@@ -2035,7 +2035,7 @@
     }
   }
 
-  @media (height <= 43.75rem) and (width >= 56.3125rem) {
+  @media (height <= 40rem) and (width >= 56.3125rem) {
     @container (width >= 23.75rem) {
       .app-grid {
         grid-template-columns: repeat(auto-fill, 48px);

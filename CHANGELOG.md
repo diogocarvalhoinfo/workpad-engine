@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
+- **O modo compacto liga só com 640 px de altura ou menos.** Antes, ligava com 700 px. Em uma tela de 1920 × 1080 com o Windows a 125%, a barra de favoritos do navegador fazia a altura cair abaixo de 700 px. O logo encolhia e os atalhos ficavam apertados, e só o zoom de 90% resolvia. Medido em 641 px: a página não rola e o logo fica com 48 px. A tela de 1280 × 633 continua no compacto.
 - **O branco do logo é o `#e4e4e4` em todo lugar.** No tema escuro, o favicon, o cartão de Download e os ícones do app usam a cor do texto, como a barra do topo. Os quatro ícones do app saem do SVG do favicon, no fundo e na posição do capture-engine.
 
 ## [1.1.0] - 2026-12-20
