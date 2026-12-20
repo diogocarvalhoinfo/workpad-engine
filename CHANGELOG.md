@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Adicionado
 
+- **Tipo "Inserir no bloco de notas".** O clique põe o texto do atalho no campo do bloco de notas que estava em uso, no lugar do cursor, ou no fim do "Texto do ticket". Com o bloco de notas escondido, o texto é copiado. Funciona também na "Lite"; o Ctrl+Z não desfaz a inserção. (D-0049)
 - **Tipo "Texto com campos".** O texto tem campos entre chaves, como `{nome}` e `{número}`. O clique pede cada campo uma vez e copia o texto preenchido; com "Preencher direto", os campos aparecem sem a janela do texto antes. Funciona também na "Lite". (D-0048)
 - **"Ao clicar" no atalho Texto.** No painel, "Abrir a janela" mantém o clique de hoje, e "Copiar direto" copia o texto formatado no clique e mostra "Copiado!" no atalho, sem abrir a janela. A escolha passa pelas duas cópias e pela configuração, no token novo `TOKEN_APP_n_ACTION`; uma cópia ou uma configuração anterior abre a janela. (D-0053)
 - **"Visualizar" no clique direito de um atalho, também na "Lite".** Mostra o texto, o endereço ou o caminho, para ler e copiar; em um link, "Abrir" abre o endereço, e no modo admin "Editar" abre o painel. O menu passou do bloco `ADMIN_JS` para o núcleo. (D-0050)

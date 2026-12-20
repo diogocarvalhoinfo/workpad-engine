@@ -237,10 +237,10 @@ Os 5 tokens repetem-se para cada atalho, de `N` = 1 a 70, e são editados ao cli
 |---|---|---|
 | `TOKEN_APP_N_NAME` | `string` | O nome embaixo do ícone; `'Vazio'` nos lugares livres |
 | `TOKEN_APP_N_LINK` | `string` | O endereço, o caminho de rede ou o texto a copiar; um caminho `\\servidor` leva as barras escapadas |
-| `TOKEN_APP_N_TYPE` | `string` | O que o clique faz: `'link'`, `'copiar'`, `'modal_texto'`, `'copiar_campos'` ou `'vazio'` (o lugar vazio); `'nova_sessao'` e o `'vazio'` com nome são de cópias antigas |
-| `TOKEN_APP_N_ICON` | `string` | O ícone: a constante de um dos 16 do `APP_ICONS` (como `ICON_FOLDER`), a do tipo (`ICON_LINK`, `ICON_COPY`, `ICON_MODAL`, `ICON_FIELDS`) ou a do lugar vazio (`ICON_EMPTY`) |
+| `TOKEN_APP_N_TYPE` | `string` | O que o clique faz: `'link'`, `'copiar'`, `'modal_texto'`, `'copiar_campos'`, `'inserir_notas'` ou `'vazio'` (o lugar vazio); `'nova_sessao'` e o `'vazio'` com nome são de cópias antigas |
+| `TOKEN_APP_N_ICON` | `string` | O ícone: a constante de um dos 16 do `APP_ICONS` (como `ICON_FOLDER`), a do tipo (`ICON_LINK`, `ICON_COPY`, `ICON_MODAL`, `ICON_FIELDS`, `ICON_NOTE`) ou a do lugar vazio (`ICON_EMPTY`) |
 | `TOKEN_APP_N_MODAL_TEXT` | `string` | O texto formatado do tipo `'modal_texto'`, em Base64 |
-| `TOKEN_APP_N_ACTION` | `string` | O clique nos tipos `'modal_texto'` e `'copiar_campos'`: `'abrir'` abre a janela, `'direto'` copia o texto ou pede os campos |
+| `TOKEN_APP_N_ACTION` | `string` | O clique nos tipos `'modal_texto'`, `'copiar_campos'` e `'inserir_notas'`: `'abrir'` abre a janela, `'direto'` copia, pede os campos ou insere |
 
 | Tipo | O que o clique faz |
 |---|---|
