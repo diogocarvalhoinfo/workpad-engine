@@ -1788,6 +1788,13 @@
     line-height: var(--leading-reading);
   }
 
+  /* the fields of a Texto com campos, in the window (D-0048) */
+  .fields-form {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 3);
+  }
+
   /* Focus Mode Modal */
   .focus-modal-overlay {
     position: fixed; inset: 0; background: rgb(0 0 0 / 85%); z-index: var(--z-modal);
@@ -3036,6 +3043,7 @@
   const ICON_LINK = '<svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
   const ICON_COPY = '<svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
   const ICON_MODAL = '<svg viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
+  const ICON_FIELDS = '<svg viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>';
   const ICON_GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>';
   const ICON_CHAIN = '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   const ICON_APP_WINDOW = '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>';
@@ -3079,6 +3087,7 @@
     if (type === 'link') return ICON_LINK;
     if (type === 'copiar') return ICON_COPY;
     if (type === 'modal_texto') return ICON_MODAL;
+    if (type === 'copiar_campos') return ICON_FIELDS;
     return type === 'vazio' ? ICON_EMPTY : ICON_SESSION;
   }
   function appIcon(app) {
@@ -4836,7 +4845,10 @@
   // The view of a shortcut: the formatted text, or the address or the path as plain text (rulesPlain), which the copy
   // button copies alone. Abrir shows only for a link with an address, and Editar only in the admin mode (D-0050)
   let rulesPlain = null;
-  function rulesActions(copyLabel, link, index) {
+  // the main button of the window: a copy, or another action (fill the fields, copy the filled text)
+  let rulesAction = null;
+  function rulesActions(copyLabel, link, index, action) {
+    rulesAction = action || null;
     $('btn-copy-modal-text').textContent = copyLabel;
     const open = $('btn-open-link');
     const canOpen = !!link && link !== '#' && isSafeUrl(link);
@@ -4855,6 +4867,7 @@
     if (rulesContentEl) { rulesContentEl.replaceChildren(sanitizeHTML(normalizeHTML(decodeModalContent(encodedContent)))); rulesContentEl.style.whiteSpace = 'normal'; }
     rulesPlain = null;
     rulesActions('Copiar Conteúdo', '', index);
+    rulesContentEl.style.whiteSpace = 'normal';
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
   };
 
@@ -4868,18 +4881,76 @@
     $('rules-title').textContent = app.name;
     const label = document.createElement('p');
     label.className = 'rules-label';
-    label.textContent = app.type === 'link' ? 'Endereço' : 'Caminho ou texto';
+    label.textContent = app.type === 'link' ? 'Endereço' : app.type === 'copiar_campos' ? 'Texto com campos' : 'Caminho ou texto';
     const value = document.createElement('p');
     value.className = 'rules-value';
     value.textContent = app.link;
     rulesContentEl.replaceChildren(label, value);
     rulesPlain = app.link;
-    rulesActions('Copiar', app.type === 'link' ? app.link : '', index);
+    rulesActions(app.type === 'copiar_campos' ? 'Preencher e copiar' : 'Copiar', app.type === 'link' ? app.link : '', index,
+      app.type === 'copiar_campos' ? () => fillFields(index) : null);
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
   }
 
+  // Texto com campos (D-0048): a field is a name between braces, as {nome}, with letters, digits, space, _ and -, up to 30
+  // characters. The window asks each distinct field once, in the order of the text, and "Copiar texto" copies the text
+  // with the values. A text without fields is copied as it is
+  const FIELD_RE = /\{([\p{L}\p{N} _-]{1,30})\}/gu;
+  function textFields(text) {
+    const names = [];
+    for (const m of text.matchAll(FIELD_RE)) if (!names.includes(m[1])) names.push(m[1]);
+    return names;
+  }
+  function fillFields(index, el) {
+    const app = TOKEN_APPS_LIST[index];
+    const names = textFields(app.link);
+    if (!names.length) {
+      if (el) copyLink(app.link, el); else { rulesPlain = app.link; rulesAction = null; copyModalContent(); }
+      return;
+    }
+    $('rules-title').textContent = app.name;
+    const form = document.createElement('form');
+    form.className = 'fields-form';
+    names.forEach((name, k) => {
+      const label = document.createElement('label');
+      label.className = 'edit-label';
+      label.htmlFor = `field-${k}`;
+      label.textContent = name;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = `field-${k}`;
+      input.autocomplete = 'off';
+      input.dataset.field = name;
+      const row = document.createElement('div');
+      row.append(label, input);
+      form.append(row);
+    });
+    const copy = () => {
+      const values = {};
+      form.querySelectorAll('input').forEach(i => { values[i.dataset.field] = i.value; });
+      rulesPlain = app.link.replace(FIELD_RE, (all, name) => values[name]);
+      rulesAction = null;
+      copyModalContent();
+      rulesAction = copy;
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); copy(); });
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); copy(); } // Enter in any field copies
+      else if (e.key === 'Escape') { e.preventDefault(); toggleRules(); } // Esc goes back without copying
+    });
+    rulesContentEl.replaceChildren(form);
+    rulesContentEl.style.whiteSpace = 'normal';
+    rulesActions('Copiar texto', '', index, copy);
+    $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
+    const first = form.querySelector('input');
+    if (first) first.focus();
+  }
+  window.fillFields = fillFields;
+  window.viewApp = viewApp;
+
   // [V3.8] Copiar conteúdo rich text para clipboard (Clipboard API com fallback legacy)
   window.copyModalContent = function() {
+    if (rulesAction) { rulesAction(); return; }
     const modalBody = $('rules-content');
     if (!modalBody) return;
     // the lines as the view shows them (D-0051): the innerText would put a blank line between the paragraphs
@@ -5466,7 +5537,8 @@
     { value: 'copiar', label: 'Copiar', icon: ICON_COPY },
     { value: 'nova_sessao', label: 'Nova sessão', icon: '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>' },
     { value: 'vazio', label: 'Oculto', icon: '<svg viewBox="0 0 24 24"></svg>' },
-    { value: 'modal_texto', label: 'Texto', icon: ICON_MODAL }
+    { value: 'modal_texto', label: 'Texto', icon: ICON_MODAL },
+    { value: 'copiar_campos', label: 'Texto com campos', icon: ICON_FIELDS }
   ];
 
   // Nova sessão and Oculto left the edit (D-0037, D-0047): their chip shows only on a shortcut that already has the type,
@@ -5482,15 +5554,20 @@
 
   // The content field of each type: Endereço for Link, a box of several lines for Copiar, the editor for Texto (D-0052)
   let editType = '';
+  // The types whose content is plain text in the box of several lines, and the types with "Ao clicar" (D-0053)
+  const BOX_TYPES = ['copiar', 'copiar_campos'];
+  const CLICK_TYPES = { modal_texto: 'Copiar direto', copiar_campos: 'Preencher direto' };
   function showContentField(tipo) {
-    const plain = tipo === 'link' || tipo === 'copiar';
-    $('admin-link-wrap').hidden = !plain;
+    const box = BOX_TYPES.includes(tipo);
+    $('admin-link-wrap').hidden = !box && tipo !== 'link';
     $('admin-input-link').hidden = tipo !== 'link';
-    $('admin-input-text').hidden = tipo !== 'copiar';
-    $('admin-link-label').textContent = tipo === 'copiar' ? 'Caminho ou texto' : 'Endereço';
-    $('admin-link-label').htmlFor = tipo === 'copiar' ? 'admin-input-text' : 'admin-input-link';
+    $('admin-input-text').hidden = !box;
+    $('admin-input-text').placeholder = tipo === 'copiar_campos' ? 'Olá {nome}, o pedido {número} foi resolvido.' : '';
+    $('admin-link-label').textContent = tipo === 'copiar' ? 'Caminho ou texto' : tipo === 'copiar_campos' ? 'Texto, com {campos} para preencher' : 'Endereço';
+    $('admin-link-label').htmlFor = box ? 'admin-input-text' : 'admin-input-link';
     $('admin-text-wrap').hidden = tipo !== 'modal_texto';
-    $('admin-click-wrap').hidden = tipo !== 'modal_texto';
+    $('admin-click-wrap').hidden = !CLICK_TYPES[tipo];
+    if (CLICK_TYPES[tipo]) document.querySelector('label[for="chip_acao_direto"] span').textContent = CLICK_TYPES[tipo];
   }
   // The plain text of the editor, line by line
   function editorPlain() {
@@ -5503,11 +5580,11 @@
     const tipo = checkedChip ? checkedChip.value : '';
     const link = $('admin-input-link'), box = $('admin-input-text'), editor = $('admin-modal-texto-editor');
     const from = editType;
-    let text = from === 'link' ? link.value : from === 'copiar' ? box.value : from === 'modal_texto' ? editorPlain() : null;
+    let text = from === 'link' ? link.value : BOX_TYPES.includes(from) ? box.value : from === 'modal_texto' ? editorPlain() : null;
     if (text !== null && from !== tipo) {
       text = text.trim();
       if (tipo === 'link') link.value = text.replace(/\s*\n\s*/g, ' ');
-      else if (tipo === 'copiar') box.value = text;
+      else if (BOX_TYPES.includes(tipo)) box.value = text;
       else if (tipo === 'modal_texto' && text !== editorPlain()) {
         editor.innerHTML = linesHTML(text.split('\n').map(l => ({ html: escapeHTML(l), text: l })), false);
       }
@@ -5527,8 +5604,8 @@
     });
     $('admin-edit-title').textContent = `Editar atalho ${index + 1}`;
     $('admin-input-name').value = app.name;
-    $('admin-input-link').value = app.type === 'copiar' ? '' : app.link;
-    $('admin-input-text').value = app.type === 'copiar' ? app.link : '';
+    $('admin-input-link').value = BOX_TYPES.includes(app.type) ? '' : app.link;
+    $('admin-input-text').value = BOX_TYPES.includes(app.type) ? app.link : '';
     $('admin-behavior-wrap').hidden = false;
 
     $(app.action === 'direto' ? 'chip_acao_direto' : 'chip_acao_abrir').checked = true;
@@ -5574,10 +5651,10 @@
       const rawHTML = editorEl ? normalizeHTML(editorEl.innerHTML) : ''; // the lines kept even (D-0051)
       // the content of the saved type stays; the change of type already took it there (D-0052)
       const newModalText = newTipo === 'modal_texto' && rawHTML ? btoa(unescape(encodeURIComponent(rawHTML))) : '';
-      const keptLink = newTipo === 'link' ? newLink : newTipo === 'copiar' ? $('admin-input-text').value.trim() : '';
+      const keptLink = newTipo === 'link' ? newLink : BOX_TYPES.includes(newTipo) ? $('admin-input-text').value.trim() : '';
 
       app.name = newName || 'Vazio'; app.link = keptLink; app.type = newTipo; app.modalText = newModalText;
-      app.action = newTipo === 'modal_texto' && $('chip_acao_direto').checked ? 'direto' : 'abrir'; // D-0053
+      app.action = CLICK_TYPES[newTipo] && $('chip_acao_direto').checked ? 'direto' : 'abrir'; // D-0053
       appModalTexts[currentEditingIndex] = newModalText;
 
       app.icon = appIcon(app);
@@ -5593,7 +5670,7 @@
   // Only known keys with the right type count; nothing is exported by itself. A file of an earlier copy, saved with
   // another format name, is recognized by its shape: fields this Motor knows and a list of shortcuts (D-0039).
   const CONFIG_FORMAT = 'workpad-engine-config';
-  const APP_TYPES = ['link', 'copiar', 'nova_sessao', 'modal_texto', 'vazio'];
+  const APP_TYPES = ['link', 'copiar', 'nova_sessao', 'modal_texto', 'vazio', 'copiar_campos'];
   const configFields = () => Array.from(document.querySelectorAll('#sb-overlay input[id^="cfg-"], #sb-overlay textarea[id^="cfg-"]'))
     .filter(el => !['color', 'radio', 'file'].includes(el.type) && !el.classList.contains('hex-input') && el.id !== 'cfg-portal-link');
 
@@ -5999,7 +6076,7 @@ ${modaisHtml}
         
         // the constant of the chosen icon, or the default of the type; an empty place and an old Nova sessão have their own
         let iconConst = app.iconKey && Object.prototype.hasOwnProperty.call(APP_ICONS, app.iconKey) ? APP_ICONS[app.iconKey][2]
-          : ({ link: 'ICON_LINK', copiar: 'ICON_COPY', modal_texto: 'ICON_MODAL' })[app.type];
+          : ({ link: 'ICON_LINK', copiar: 'ICON_COPY', modal_texto: 'ICON_MODAL', copiar_campos: 'ICON_FIELDS' })[app.type];
         if (!iconConst) iconConst = app.type === 'vazio' ? 'ICON_EMPTY' : 'ICON_SESSION';
         
         newHTML = newHTML.replace(new RegExp(`const TOKEN_APP_${id}_ICON = .*?;[ \\t]*$`, 'm'), () => `const TOKEN_APP_${id}_ICON = ${iconConst};`);
@@ -6158,7 +6235,7 @@ ${modaisHtml}
   const CTX_TYPE = '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>';
   const CTX_ADD = '<path d="M5 12h14"/><path d="M12 5v14"/>';
   const CTX_IMAGE = '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>';
-  const TYPE_LABELS = { link: 'Link', copiar: 'Copiar', modal_texto: 'Texto', vazio: 'Oculto', nova_sessao: 'Nova sessão' };
+  const TYPE_LABELS = { link: 'Link', copiar: 'Copiar', modal_texto: 'Texto', copiar_campos: 'Texto com campos', vazio: 'Oculto', nova_sessao: 'Nova sessão' };
   const svgInner = svg => svg.replace(/^<svg[^>]*>|<\/svg>$/g, '');
 
   // Renomear in place: a field over the name; Enter or leaving the field keeps the name, Esc or an empty name keeps the
@@ -6235,7 +6312,8 @@ ${modaisHtml}
   function setAppType(index, type) {
     const app = TOKEN_APPS_LIST[index];
     if (type === app.type) return;
-    if ((type === 'link' || type === 'copiar') && (app.type === 'link' || app.type === 'copiar')) {
+    const plain = ['link', 'copiar', 'copiar_campos'];
+    if (plain.includes(type) && plain.includes(app.type)) {
       app.type = type;
       app.icon = appIcon(app);
       renderApps();
@@ -6250,7 +6328,7 @@ ${modaisHtml}
   }
   function typeSub(index) {
     const app = TOKEN_APPS_LIST[index];
-    const rows = [['link', ICON_LINK], ['copiar', ICON_COPY], ['modal_texto', ICON_MODAL]];
+    const rows = [['link', ICON_LINK], ['copiar', ICON_COPY], ['modal_texto', ICON_MODAL], ['copiar_campos', ICON_FIELDS]];
     if (!rows.some(r => r[0] === app.type)) rows.push([app.type, typeIcon(app.type)]); // an old type, only on its shortcut
     const m = document.createElement('div');
     rows.forEach(([type, icon]) => m.append(ctxRadio(svgInner(icon), TYPE_LABELS[type], app.type === type, () => setAppType(index, type))));
@@ -6583,6 +6661,10 @@ ${modaisHtml}
           href = '#'; target = '';
         } else if (app.type === 'copiar') {
           clickHandler = `onclick="copyApp(${index}, this); return false;"`;
+          href = '#'; target = '';
+        } else if (app.type === 'copiar_campos') {
+          // the fields at once, or the window with the text first (D-0048, D-0053)
+          clickHandler = app.action === 'direto' ? `onclick="fillFields(${index}, this); return false;"` : `onclick="viewApp(${index}); return false;"`;
           href = '#'; target = '';
         } else if (app.type === 'modal_texto' && app.action === 'direto') {
           clickHandler = `onclick="copyAppText(${index}, this); return false;"`;

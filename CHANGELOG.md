@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Adicionado
 
+- **Tipo "Texto com campos".** O texto tem campos entre chaves, como `{nome}` e `{número}`. O clique pede cada campo uma vez e copia o texto preenchido; com "Preencher direto", os campos aparecem sem a janela do texto antes. Funciona também na "Lite". (D-0048)
 - **"Ao clicar" no atalho Texto.** No painel, "Abrir a janela" mantém o clique de hoje, e "Copiar direto" copia o texto formatado no clique e mostra "Copiado!" no atalho, sem abrir a janela. A escolha passa pelas duas cópias e pela configuração, no token novo `TOKEN_APP_n_ACTION`; uma cópia ou uma configuração anterior abre a janela. (D-0053)
 - **"Visualizar" no clique direito de um atalho, também na "Lite".** Mostra o texto, o endereço ou o caminho, para ler e copiar; em um link, "Abrir" abre o endereço, e no modo admin "Editar" abre o painel. O menu passou do bloco `ADMIN_JS` para o núcleo. (D-0050)
 - **Renomear, mudar o tipo e adicionar um atalho pelo clique direito, no modo admin.** O menu tem "Visualizar", "Editar conteúdo", "Tipo", "Trocar ícone", "Renomear", "Duplicar" e "Eliminar". O F2 também renomeia, no lugar. O lugar vazio e a área livre do card têm "Adicionar atalho", e o título de um card, "Renomear", que grava no campo do Visual Builder. O submenu "Tipo" troca entre Link e Copiar na hora e abre o painel para os outros tipos. O menu e o submenu seguem os do capture-engine, com as setas, o Esc e o Tab. (D-0045)
