@@ -4037,27 +4037,7 @@
     box.appendChild(sanitizeHTML(normalizeHTML(decodeModalContent(TOKEN_APPS_LIST[index].modalText || ''))));
     const lines = textLines(box);
     const html = linesHTML(lines, true), plain = lines.map(l => l.text).join('\n');
-    const fail = () => alert('Erro ao copiar o texto.');
-    const bySelection = () => {
-      // a page opened from the disk has no clipboard API: the text is selected off the screen and copied
-      const area = document.createElement('div');
-      area.style.cssText = 'position:fixed; left:-9999px; top:0;';
-      area.appendChild(sanitizeHTML(html));
-      document.body.appendChild(area);
-      const range = document.createRange();
-      range.selectNodeContents(area);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      const ok = document.execCommand('copy');
-      sel.removeAllRanges();
-      area.remove();
-      if (ok) showCopied(el); else fail();
-    };
-    if (navigator.clipboard && window.ClipboardItem) {
-      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })])
-        .then(() => showCopied(el)).catch(bySelection);
-    } else bySelection();
+    copyRich(html, plain, () => showCopied(el), () => alert('Erro ao copiar o texto.'));
   };
 
   function toggleView() {
@@ -4817,9 +4797,35 @@
     while (lines.length && !lines[lines.length - 1].html && !lines[lines.length - 1].whole) lines.pop();
     return lines;
   }
-  // The HTML of the lines: an empty line as <br> in the editor and as &nbsp; in the copy, which a pasted <br> may lose
+  // The HTML of the lines. In the editor and the view, a paragraph with no space around it, and an empty line as <br>.
+  // In the copy, a <div> with no style, so the place where the text is pasted gives each line its own line, the same as
+  // its Enter (measured in Word: 0 pt before, 8 pt after, the Normal style), and an empty line as &nbsp;
   function linesHTML(lines, forCopy) {
-    return lines.map(l => l.whole ? l.html : `<p style="margin:0">${l.html || (forCopy ? '&nbsp;' : '<br>')}</p>`).join('');
+    return lines.map(l => l.whole ? l.html
+      : forCopy ? `<div>${l.html || '&nbsp;'}</div>` : `<p style="margin:0">${l.html || '<br>'}</p>`).join('');
+  }
+  // A formatted copy: the clipboard API, or, where the page has none (opened from the disk) or it fails, the same HTML
+  // selected off the screen and copied
+  function copyRich(html, plain, done, fail) {
+    const bySelection = () => {
+      const area = document.createElement('div');
+      area.style.cssText = 'position:fixed; left:-9999px; top:0;';
+      area.appendChild(sanitizeHTML(html));
+      document.body.appendChild(area);
+      const range = document.createRange();
+      range.selectNodeContents(area);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      const ok = document.execCommand('copy');
+      sel.removeAllRanges();
+      area.remove();
+      if (ok) done(); else fail();
+    };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })])
+        .then(done).catch(bySelection);
+    } else bySelection();
   }
   function normalizeHTML(html) {
     const box = document.createElement('div');
@@ -4906,22 +4912,7 @@
       else doErrorFeedback();
       return;
     }
-    if (navigator.clipboard && window.ClipboardItem) {
-      const htmlBlob = new Blob([htmlContent], { type: 'text/html' });
-      const textBlob = new Blob([plainText], { type: 'text/plain' });
-      navigator.clipboard.write([new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })])
-        .then(doFeedback)
-        .catch(() => navigator.clipboard.writeText(plainText).then(doFeedback).catch(doErrorFeedback));
-    } else {
-      const range = document.createRange();
-      range.selectNodeContents(modalBody);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      const success = document.execCommand('copy');
-      sel.removeAllRanges();
-      if (success) doFeedback(); else doErrorFeedback();
-    }
+    copyRich(htmlContent, plainText, doFeedback, doErrorFeedback);
   };
 
   // The menu of the right click, as in the capture-engine (D-0031, D-0045): items in groups with a line between them, a
