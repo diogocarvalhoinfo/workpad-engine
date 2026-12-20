@@ -338,7 +338,7 @@ Sim. A mensagem vai codificada no endereço, e o gateway recebe o texto original
 
 ## 12. Requisitos
 
-**Versão:** 1.0.0. As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
+**Versão:** 1.1.0. As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
 
 - **Navegadores:** Chrome, Edge e Firefox 126 ou mais novo, no computador.
 - **Sistemas:** Windows, macOS e Linux, com um desses navegadores.

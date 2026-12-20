@@ -2632,7 +2632,7 @@
 
 </div><!-- /wrapper -->
 
-<!-- VISUAL BUILDER MODAL (1.0.0) -->
+<!-- VISUAL BUILDER MODAL (1.1.0) -->
 <div class="sb-overlay" id="sb-overlay">
   <div class="sb-modal">
     <button class="sb-close" onclick="closeSettingsModal()" aria-label="Fechar">
@@ -2642,7 +2642,7 @@
     <div class="sb-header">
       <div class="sb-title">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> 
-        Visual Builder <span style="font-size: var(--text-caption); background: var(--color-border); padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5); border-radius: var(--radius-sm); margin-left: calc(var(--spacing) * 1.5);">1.0.0</span>
+        Visual Builder <span style="font-size: var(--text-caption); background: var(--color-border); padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5); border-radius: var(--radius-sm); margin-left: calc(var(--spacing) * 1.5);">1.1.0</span>
       </div>
       <p class="sb-subtitle">Preferências da interface</p>
     </div>
@@ -6219,7 +6219,7 @@ ${modaisHtml}
           // Remove formulário de edição de apps
           newHTML = newHTML.replace(new RegExp('<!-- ADMIN_' + 'EDIT_START -->[\\s\\S]*?<!-- ADMIN_' + 'EDIT_END -->', 'g'), '');
           // Remove Painel Visual Builder
-          newHTML = newHTML.replace(new RegExp('<!-- VISUAL ' + 'BUILDER MODAL \\(1\\.0\\.0\\) -->[\\s\\S]*?<!-- FIM VISUAL ' + 'BUILDER MODAL -->', 'g'), '');
+          newHTML = newHTML.replace(new RegExp('<!-- VISUAL ' + 'BUILDER MODAL \\(1\\.1\\.0\\) -->[\\s\\S]*?<!-- FIM VISUAL ' + 'BUILDER MODAL -->', 'g'), '');
           // Remove Focus Mode
           newHTML = newHTML.replace(new RegExp('<!-- FOCUS ' + 'MODE MODAL -->[\\s\\S]*?<!-- FIM FOCUS ' + 'MODE MODAL -->', 'g'), '');
           // Remove Modal de Exportação

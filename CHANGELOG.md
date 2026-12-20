@@ -4,7 +4,9 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-20
+
+Teste no navegador (`AGENTS.md`, seção 5): feito pelo agente com o Playwright, por `http`, no Edge, no Chrome, no Firefox e no WebKit, com 12 PASS em cada um. São os mesmos itens da 1.0.0. Os fluxos do `validate.sh` passaram nos 4 navegadores. Não testados: a colagem no destino real, que o dono faz à mão, e a cópia com formatação em HTTPS.
 
 ### Adicionado
 
