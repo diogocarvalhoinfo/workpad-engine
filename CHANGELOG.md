@@ -14,6 +14,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Modificado
 
+- **O painel de um atalho ficou mais simples.** Os campos têm a mesma ordem em todo tipo: nome, tipo e conteúdo. O rótulo diz o que o conteúdo é ("Endereço", "Caminho ou texto" ou "Texto"), e o editor do texto fica no próprio painel, sem o passo "Concluir Edição". O Copiar aceita várias linhas. Trocar o tipo leva o conteúdo junto: um texto vira texto puro, linha a linha, e um caminho vira texto. Antes, o conteúdo do tipo anterior se perdia ao aplicar. (D-0052)
 - **As linhas de um texto formatado ficam iguais no editor, no "Visualizar" e onde o texto é colado.** Cada linha vira um parágrafo sem espaço em cima e embaixo, e a linha em branco fica; o negrito, a cor, as listas e as imagens ficam. Antes, os parágrafos ganhavam espaço no destino e as quebras de linha não. Medido no Word: 0 pt antes e depois de cada linha, contra 5 e 5 antes. (D-0051)
 - **Os atalhos de fábrica têm cada um o próprio ícone, e o "Arquivo" passa a "Arquivo morto".** Painel, Wiki, Documentos, Modelos, Relatórios, Arquivo morto e Reparar sistema. O globo deixa de ser o ícone fixo do 1.º lugar; uma cópia antiga com o globo o mantém como ícone escolhido. (D-0046)
 - **No modo admin, o clique em um atalho faz o mesmo que fora dele.** Ele abre o link, copia o caminho ou mostra o texto, e quem administra vê o comportamento real. O painel abre pelo clique direito, "Editar conteúdo", e o clique no lugar vazio cria um atalho. (D-0045)

@@ -121,7 +121,6 @@ O tema escuro liga pela classe `dark` no `<html>`; o bloco `html.dark` só redef
 |---|---|---|
 | `--z-notepad-backdrop` | `1` | Local: o realce atrás do texto do bloco de notas |
 | `--z-notepad-input` | `2` | Local: o texto do bloco de notas, sobre o realce |
-| `--z-preview-overlay` | `2` | Local: a camada de edição sobre a prévia do texto |
 | `--z-input-check` | `3` | Local: o ✓ dentro de um campo |
 | `--z-dragging` | `2` | Local: o atalho arrastado, por cima dos outros |
 | `--z-modal-close` | `1` | Local: o ✕ de um modal, sobre o conteúdo dele |

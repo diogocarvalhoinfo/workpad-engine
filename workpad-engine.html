@@ -90,7 +90,6 @@
     --duration-pulse: 1.2s;
     --z-notepad-backdrop: 1;
     --z-notepad-input: 2;
-    --z-preview-overlay: 2;
     --z-input-check: 3;
     --z-dragging: 2;
     --z-modal-close: 1;
@@ -1747,26 +1746,46 @@
     outline-offset: var(--focus-offset);
   }
 
-  /* Preview Block in Card */
-  .text-modal-preview {
-    max-height: 120px; overflow: hidden; position: relative; cursor: pointer;
-    border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: calc(var(--spacing) * 3); background: var(--color-background);
+  /* The panel of a shortcut (D-0052): the fields scroll above the button, and the editor of a text fills the space left,
+     down to a minimum, and scrolls inside */
+  .edit-label {
+    display: block;
+    margin-bottom: calc(var(--spacing) * 1.5);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-field-label);
   }
 
-  .text-modal-preview::after {
-    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
-    background: linear-gradient(to bottom, transparent, var(--color-background)); pointer-events: none;
+  #admin-view-details {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 calc(var(--spacing) * 1);
+    margin: 0 calc(var(--spacing) * -1);
   }
 
-  .preview-edit-overlay {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: transparent; opacity: 0; transition: opacity var(--duration-moderate-02); z-index: var(--z-preview-overlay);
+  #admin-text-wrap:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
   }
-  .text-modal-preview:hover .preview-edit-overlay, .text-modal-preview:focus-visible .preview-edit-overlay { opacity: 1; }
 
-  .preview-edit-btn {
-    background: var(--color-primary); color: var(--color-primary-foreground); padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); border-radius: var(--radius-md);
-    font-size: var(--text-control); font-weight: var(--font-weight-semibold); display: flex; align-items: center; gap: calc(var(--spacing) * 2); box-shadow: var(--shadow-floating);
+  #admin-text-wrap .editor-container {
+    flex: 1 1 0;
+    min-height: 140px;
+  }
+
+  #admin-text-wrap .editor-body { min-height: 0; }
+
+  #admin-input-text {
+    resize: vertical;
+    line-height: var(--leading-reading);
   }
 
   /* Focus Mode Modal */
@@ -2495,33 +2514,23 @@
           <div style="width:24px"></div>
         </div>
         
-        <!-- Vista 1: Detalhes da App -->
-        <div id="admin-view-details" style="display:flex; flex-direction:column; gap:calc(var(--spacing) * 4); flex-grow:1; overflow-y:auto; padding: 0 calc(var(--spacing) * 1); margin: 0 calc(var(--spacing) * -1);">
+        <!-- The fields of the shortcut, in the same order for every type: name, type and content (D-0052) -->
+        <div id="admin-view-details">
           <div>
-            <label for="admin-input-name" style="display:block; margin-bottom:calc(var(--spacing) * 1); font-size:var(--text-xs); font-weight:var(--font-weight-semibold); color:var(--color-muted-foreground); text-transform:uppercase; letter-spacing:var(--tracking-field-label);">Nome do atalho</label>
+            <label for="admin-input-name" class="edit-label">Nome do atalho</label>
             <input type="text" id="admin-input-name" autocomplete="off">
           </div>
-          <div id="admin-link-wrap">
-            <label for="admin-input-link" style="display:block; margin-bottom:calc(var(--spacing) * 1); font-size:var(--text-xs); font-weight:var(--font-weight-semibold); color:var(--color-muted-foreground); text-transform:uppercase; letter-spacing:var(--tracking-field-label);">Destino / Link</label>
-            <input type="text" id="admin-input-link" autocomplete="off">
-          </div>
           <div id="admin-behavior-wrap">
-            <label style="display:block; margin-bottom:calc(var(--spacing) * 2); font-size:var(--text-xs); font-weight:var(--font-weight-semibold); color:var(--color-muted-foreground); text-transform:uppercase; letter-spacing:var(--tracking-field-label);">Tipo</label>
-            <div class="chips-group" id="admin-chips-tipo"></div>
+            <span class="edit-label" id="admin-type-label">Tipo</span>
+            <div class="chips-group" id="admin-chips-tipo" role="radiogroup" aria-labelledby="admin-type-label"></div>
           </div>
-          <div id="admin-modal-texto-preview-wrap" style="display:none; flex-direction:column; gap:calc(var(--spacing) * 1);">
-            <label style="display:block; margin-bottom:calc(var(--spacing) * 1); font-size:var(--text-xs); font-weight:var(--font-weight-semibold); color:var(--color-muted-foreground); text-transform:uppercase; letter-spacing:var(--tracking-field-label);">Texto</label>
-            <div class="text-modal-preview" role="button" tabindex="0" aria-label="Editar o texto do modal" style="min-height: 80px;" onclick="openAdminEditor()">
-               <div id="admin-preview-content" class="rich-text-content" style="pointer-events:none;"></div>
-               <div class="preview-edit-overlay">
-                  <div class="preview-edit-btn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg> Editar Conteúdo</div>
-               </div>
-            </div>
+          <div id="admin-link-wrap">
+            <label for="admin-input-link" class="edit-label" id="admin-link-label">Endereço</label>
+            <input type="text" id="admin-input-link" autocomplete="off">
+            <textarea id="admin-input-text" class="standard-input" rows="5" autocomplete="off" hidden></textarea>
           </div>
-        </div>
-        
-        <!-- Vista 2: Editor WYSIWYG -->
-        <div id="admin-view-editor" style="display:none; flex-direction:column; flex-grow:1; overflow:hidden;">
+          <div id="admin-text-wrap" hidden>
+            <span class="edit-label">Texto</span>
           <div class="editor-container" id="admin-view-editor-container">
             <div id="rich-toolbar" class="teams-toolbar">
               <button type="button" onclick="document.execCommand('bold')" title="Negrito (Ctrl+B)"><b>B</b></button>
@@ -2562,7 +2571,8 @@
               <div class="teams-toolbar-divider"></div>
               <button type="button" onclick="openFocusMode()" title="Tela cheia" style="color: var(--color-primary);"><svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></button>
             </div>
-            <div id="admin-modal-texto-editor" contenteditable="true" class="editor-body rich-text-content"></div>
+            <div id="admin-modal-texto-editor" contenteditable="true" class="editor-body rich-text-content" aria-label="Texto"></div>
+          </div>
           </div>
         </div>
 
@@ -3939,6 +3949,8 @@
     }
   }
   window.copyLink = copyLink; // Expor para onclick inline (IIFE scope fix)
+  // Copiar by the number of the shortcut: a path or a text of several lines does not go inside the onclick (D-0052)
+  window.copyApp = (index, el) => copyLink(TOKEN_APPS_LIST[index].link, el);
 
   function toggleView() {
     const isHistory = $('view-history').classList.contains('active');
@@ -4742,7 +4754,7 @@
     $('rules-title').textContent = app.name;
     const label = document.createElement('p');
     label.className = 'rules-label';
-    label.textContent = app.type === 'link' ? 'Endereço' : 'Caminho';
+    label.textContent = app.type === 'link' ? 'Endereço' : 'Caminho ou texto';
     const value = document.createElement('p');
     value.className = 'rules-value';
     value.textContent = app.link;
@@ -5130,37 +5142,6 @@
 
   // [V4.1] FAANG Editor Handlers
 
-  // the preview of the modal text opens the editor with Enter and Space too, like a button
-  document.querySelectorAll('.text-modal-preview').forEach(el => el.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAdminEditor(); }
-  }));
-
-  window.openAdminEditor = function() {
-    $('admin-edit-title').textContent = 'Conteúdo';
-    $('admin-view-details').style.display = 'none';
-    $('admin-view-editor').style.display = 'flex';
-    $('admin-btn-save-app').innerHTML = `${ICONS.ok} Concluir Edição`;
-  };
-
-  window.closeAdminEditor = function() {
-    $('admin-edit-title').textContent = `Editar atalho ${currentEditingIndex + 1}`;
-    $('admin-view-details').style.display = 'flex';
-    $('admin-view-editor').style.display = 'none';
-    updatePreviewText();
-    $('admin-btn-save-app').innerHTML = `${ICONS.ok} Aplicar Alterações`;
-  };
-  
-  function updatePreviewText() {
-    if ($('admin-modal-texto-editor') && $('admin-preview-content')) {
-       const content = $('admin-modal-texto-editor').innerHTML.trim();
-       $('admin-preview-content').replaceChildren(sanitizeHTML(content));
-       const overlay = $('admin-preview-content').parentElement.querySelector('.preview-edit-overlay');
-       if (overlay) {
-           overlay.classList.toggle('open', !content || content === '<br>');
-       }
-    }
-  }
-
   window.openFocusMode = function() {
     const editorContainer = $('focus-editor-container');
     const toolbar = $('rich-toolbar');
@@ -5183,7 +5164,6 @@
     editor.classList.replace('focus-editor-content', 'editor-body');
     
     $('focus-overlay').classList.remove('open');
-    updatePreviewText();
   };
 
   /* Visual Builder (V3.7) Modal & Live Preview Logic */
@@ -5352,9 +5332,8 @@
           e.preventDefault(); currentEditingIndex = -2;
           $('admin-edit-title').textContent = 'Editar o link do portal';
           $('admin-input-name').value = 'Portal'; $('admin-input-link').value = portalIsEmpty() ? '' : btnPortalLink.getAttribute('href');
-          $('admin-behavior-wrap').style.display = 'none';
-          $('admin-link-wrap').style.display = 'block';
-          $('admin-modal-texto-preview-wrap').style.display = 'none';
+          $('admin-behavior-wrap').hidden = true;
+          showContentField('link');
           $('view-apps').classList.remove('active'); $('view-admin-edit').classList.add('active');
         };
       }
@@ -5402,13 +5381,39 @@
     chipsGroup.addEventListener('change', syncAdminTypeUI);
   }
 
+  // The content field of each type: Endereço for Link, a box of several lines for Copiar, the editor for Texto (D-0052)
+  let editType = '';
+  function showContentField(tipo) {
+    const plain = tipo === 'link' || tipo === 'copiar';
+    $('admin-link-wrap').hidden = !plain;
+    $('admin-input-link').hidden = tipo !== 'link';
+    $('admin-input-text').hidden = tipo !== 'copiar';
+    $('admin-link-label').textContent = tipo === 'copiar' ? 'Caminho ou texto' : 'Endereço';
+    $('admin-link-label').htmlFor = tipo === 'copiar' ? 'admin-input-text' : 'admin-input-link';
+    $('admin-text-wrap').hidden = tipo !== 'modal_texto';
+  }
+  // The plain text of the editor, line by line
+  function editorPlain() {
+    return textLines($('admin-modal-texto-editor')).map(l => l.text).join('\n').trim();
+  }
+  // A change of type takes the content with it (D-0052): the text loses its formatting in Copiar and keeps its lines,
+  // the path or the address becomes the text. Back to Texto, the formatted text stays when the lines were not changed.
   function syncAdminTypeUI() {
     const checkedChip = document.querySelector('input[name="app_tipo_edit"]:checked');
     const tipo = checkedChip ? checkedChip.value : '';
-    const txtWrap = $('admin-modal-texto-preview-wrap');
-    const linkWrap = $('admin-link-wrap');
-    if (txtWrap) txtWrap.style.display = tipo === 'modal_texto' ? 'flex' : 'none';
-    if (linkWrap) linkWrap.style.display = (tipo === 'modal_texto' || tipo === 'vazio') ? 'none' : 'block';
+    const link = $('admin-input-link'), box = $('admin-input-text'), editor = $('admin-modal-texto-editor');
+    const from = editType;
+    let text = from === 'link' ? link.value : from === 'copiar' ? box.value : from === 'modal_texto' ? editorPlain() : null;
+    if (text !== null && from !== tipo) {
+      text = text.trim();
+      if (tipo === 'link') link.value = text.replace(/\s*\n\s*/g, ' ');
+      else if (tipo === 'copiar') box.value = text;
+      else if (tipo === 'modal_texto' && text !== editorPlain()) {
+        editor.innerHTML = linesHTML(text.split('\n').map(l => ({ html: escapeHTML(l), text: l })), false);
+      }
+    }
+    editType = tipo;
+    showContentField(tipo);
   }
 
   window.adminEditApp = function(index) {
@@ -5422,13 +5427,9 @@
     });
     $('admin-edit-title').textContent = `Editar atalho ${index + 1}`;
     $('admin-input-name').value = app.name;
-    $('admin-input-link').value = app.link;
-    $('admin-behavior-wrap').style.display = 'block'; 
-    
-    // [V4.1] Mostrar details, esconder editor
-    $('admin-view-details').style.display = 'flex';
-    $('admin-view-editor').style.display = 'none';
-    $('admin-btn-save-app').innerHTML = `${ICONS.ok} Aplicar Alterações`;
+    $('admin-input-link').value = app.type === 'copiar' ? '' : app.link;
+    $('admin-input-text').value = app.type === 'copiar' ? app.link : '';
+    $('admin-behavior-wrap').hidden = false;
 
     const chipToSelect = document.querySelector(`input[name="app_tipo_edit"][value="${app.type}"]`);
     if (chipToSelect) chipToSelect.checked = true;
@@ -5436,18 +5437,15 @@
     if (editor) {
       editor.replaceChildren(sanitizeHTML(normalizeHTML(decodeModalContent(appModalTexts[index] || app.modalText || ''))));
     }
+    editType = '';
     syncAdminTypeUI();
-    updatePreviewText();
+    $('admin-view-details').scrollTop = 0;
     
     $('view-apps').classList.remove('active'); $('view-admin-edit').classList.add('active');
   };
 
   window.handleAdminBack = function() {
-    if ($('admin-view-editor').style.display === 'flex') {
-      closeAdminEditor();
-    } else {
-      closeAdminModal();
-    }
+    closeAdminModal();
   };
 
   window.closeAdminModal = function() {
@@ -5456,10 +5454,6 @@
 
   if ($('admin-btn-save-app')) {
     $('admin-btn-save-app').addEventListener('click', () => {
-      if ($('admin-view-editor').style.display === 'flex') {
-        closeAdminEditor();
-        return;
-      }
       if (currentEditingIndex === -1) return;
       const newName = $('admin-input-name').value.trim();
       const newLink = $('admin-input-link').value.trim();
@@ -5477,9 +5471,9 @@
       const newTipo = checkedChip ? checkedChip.value : app.type; // no chip checked: the type stays
       const editorEl = $('admin-modal-texto-editor');
       const rawHTML = editorEl ? normalizeHTML(editorEl.innerHTML) : ''; // the lines kept even (D-0051)
-      // only the state of the saved type stays: the text of a link and the address of a text are dropped (F-0068)
+      // the content of the saved type stays; the change of type already took it there (D-0052)
       const newModalText = newTipo === 'modal_texto' && rawHTML ? btoa(unescape(encodeURIComponent(rawHTML))) : '';
-      const keptLink = newTipo === 'link' || newTipo === 'copiar' ? newLink : '';
+      const keptLink = newTipo === 'link' ? newLink : newTipo === 'copiar' ? $('admin-input-text').value.trim() : '';
 
       app.name = newName || 'Vazio'; app.link = keptLink; app.type = newTipo; app.modalText = newModalText;
       appModalTexts[currentEditingIndex] = newModalText;
@@ -6133,7 +6127,7 @@ ${modaisHtml}
   }
 
   // Tipo: between Link and Copiar the address stays; another type opens the panel in it, saved only by "Aplicar
-  // Alterações", so nothing is lost by a wrong click (F-0068)
+  // Alterações", with the content taken to the new type (D-0052)
   function setAppType(index, type) {
     const app = TOKEN_APPS_LIST[index];
     if (type === app.type) return;
@@ -6484,7 +6478,7 @@ ${modaisHtml}
           clickHandler = `onclick="window.open(window.location.href, '_blank'); return false;"`;
           href = '#'; target = '';
         } else if (app.type === 'copiar') {
-          clickHandler = `onclick="copyLink('${escapeHTML(app.link.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))}', this); return false;"`;
+          clickHandler = `onclick="copyApp(${index}, this); return false;"`;
           href = '#'; target = '';
         } else if (app.type === 'modal_texto') {
           const encodedText = app.modalText || '';
