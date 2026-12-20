@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Corrigido
+
+- **O branco do logo é o `#e4e4e4` em todo lugar.** No tema escuro, o favicon, o cartão de Download e os ícones do app usam a cor do texto, como a barra do topo. Os quatro ícones do app saem do SVG do favicon, no fundo e na posição do capture-engine.
+
 ## [1.1.0] - 2026-12-20
 
 Teste no navegador (`AGENTS.md`, seção 5): feito pelo agente com o Playwright, por `http`, no Edge, no Chrome, no Firefox e no WebKit, com 12 PASS em cada um. São os mesmos itens da 1.0.0. Os fluxos do `validate.sh` passaram nos 4 navegadores. Não testados: a colagem no destino real, que o dono faz à mão, e a cópia com formatação em HTTPS.
