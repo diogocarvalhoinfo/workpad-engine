@@ -3465,9 +3465,8 @@
   const TOKEN_APP_69_MODAL_TEXT = '';
   const TOKEN_APP_70_MODAL_TEXT = '';
 
-  // What the click does (D-0053): 'abrir' is the click of before; 'direto' copies a Texto at once; 'inserir' puts a Copiar
-  // into the notepad
-  const APP_ACTIONS = ['direto', 'inserir'];
+  // What the click does (D-0053): 'abrir' is the click of before; 'direto' copies a Texto at once
+  const APP_ACTIONS = ['direto'];
   const TOKEN_APP_1_ACTION = 'abrir';
   const TOKEN_APP_2_ACTION = 'abrir';
   const TOKEN_APP_3_ACTION = 'abrir';
@@ -4896,12 +4895,10 @@
     value.textContent = app.link;
     rulesContentEl.replaceChildren(label, value);
     rulesPlain = app.link;
-    // Copiar: the fields first when the text has them, and the notepad when the click inserts (D-0048, D-0049)
+    // Copiar: the fields first when the text has them (D-0048)
     const fields = app.type === 'copiar' && textFields(app.link).length > 0;
-    const insert = app.type === 'copiar' && app.action === 'inserir';
-    const button = fields ? (insert ? 'Preencher e inserir' : 'Preencher e copiar') : insert ? 'Inserir no bloco de notas' : 'Copiar';
-    rulesActions(button, app.type === 'link' ? app.link : '', index,
-      fields ? () => fillFields(index) : insert ? () => useText(index, app.link, null) : null);
+    rulesActions(fields ? 'Preencher e copiar' : 'Copiar', app.type === 'link' ? app.link : '', index,
+      fields ? () => fillFields(index) : null);
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
   }
 
@@ -4914,17 +4911,15 @@
     for (const m of text.matchAll(FIELD_RE)) if (!names.includes(m[1])) names.push(m[1]);
     return names;
   }
-  // The click on Copiar: the fields first, when the text has them, then the copy or the notepad
+  // The click on Copiar: the fields first, when the text has them, then the copy
   function copyApp(index, el) {
     const text = TOKEN_APPS_LIST[index].link;
     if (textFields(text).length) fillFields(index);
     else useText(index, text, el);
   }
   window.copyApp = copyApp;
-  // The text of Copiar, ready: into the notepad when "Ao clicar" inserts and the notepad is open, otherwise copied.
-  // el is the shortcut clicked, or null from the window
+  // The text of Copiar, ready, is copied. el is the shortcut clicked, or null from the window
   function useText(index, text, el) {
-    if (TOKEN_APPS_LIST[index].action === 'inserir' && insertNote(text, el)) return;
     if (el) copyLink(text, el);
     else { rulesPlain = text; const keep = rulesAction; rulesAction = null; copyModalContent(); rulesAction = keep; }
   }
@@ -4960,29 +4955,11 @@
     });
     rulesContentEl.replaceChildren(form);
     rulesContentEl.style.whiteSpace = 'normal';
-    rulesActions(app.action === 'inserir' ? 'Inserir no bloco de notas' : 'Copiar texto', '', index, done);
+    rulesActions('Copiar texto', '', index, done);
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
     form.querySelector('input').focus();
   }
 
-  // Inserir no bloco de notas (D-0049): the text goes into the field of the notepad that had the focus last, at its
-  // cursor, or at the end of "Texto do ticket" on its own line. The field takes it as typed text (setRangeText and an input
-  // event), so its highlight follows. With the notepad hidden it returns false, and the text is copied instead
-  let noteField = null;
-  if ($('view-notepad')) $('view-notepad').addEventListener('focusin', e => { if (e.target.matches('textarea, input')) noteField = e.target; });
-  function insertNote(text, el) {
-    const field = noteField && noteField.offsetParent ? noteField : $('input-tkt-body');
-    if (!field || !field.offsetParent || !$('view-notepad').classList.contains('active')) return false;
-    let start = field.value.length, end = start, piece = text;
-    if (field === noteField) { start = field.selectionStart; end = field.selectionEnd; }
-    else if (start && !field.value.endsWith('\n')) piece = '\n' + text;
-    field.setRangeText(piece, start, end, 'end');
-    field.dispatchEvent(new Event('input', { bubbles: true }));
-    if (el) showCopied(el, 'Inserido!');
-    else if ($('view-rules').classList.contains('active')) toggleRules();
-    field.focus();
-    return true;
-  }
   window.viewApp = viewApp;
 
   // [V3.8] Copiar conteúdo rich text para clipboard (Clipboard API com fallback legacy)
@@ -5593,7 +5570,7 @@
   // The types whose content is plain text in the box of several lines, and the types with "Ao clicar" (D-0053)
   const BOX_TYPES = ['copiar'];
   // "Ao clicar": the two choices of each type and the value of the second (D-0053)
-  const CLICK_TYPES = { modal_texto: ['Abrir a janela', 'Copiar direto', 'direto'], copiar: ['Copiar', 'Inserir no bloco de notas', 'inserir'] };
+  const CLICK_TYPES = { modal_texto: ['Abrir a janela', 'Copiar direto', 'direto'] };
   function showContentField(tipo) {
     const box = BOX_TYPES.includes(tipo);
     $('admin-link-wrap').hidden = !box && tipo !== 'link';
@@ -5648,7 +5625,7 @@
     $('admin-input-text').value = BOX_TYPES.includes(app.type) ? app.link : '';
     $('admin-behavior-wrap').hidden = false;
 
-    $(app.action === 'direto' || app.action === 'inserir' ? 'chip_acao_direto' : 'chip_acao_abrir').checked = true;
+    $(app.action === 'direto' ? 'chip_acao_direto' : 'chip_acao_abrir').checked = true;
     const chipToSelect = document.querySelector(`input[name="app_tipo_edit"][value="${app.type}"]`);
     if (chipToSelect) chipToSelect.checked = true;
     const editor = $('admin-modal-texto-editor');
@@ -5850,7 +5827,7 @@
     let appsHtml = '';
     let modaisHtml = '';
     TOKEN_APPS_LIST.forEach((app, i) => {
-      let linkDisplay = `<td class="val"><code>${escapeHTML(app.link)}</code>${app.type === 'copiar' && app.action === 'inserir' ? '<br>O clique insere no bloco de notas' : ''}</td>`;
+      let linkDisplay = `<td class="val"><code>${escapeHTML(app.link)}</code></td>`;
       if (app.type === 'modal_texto') {
         linkDisplay = `<td class="info">O texto está abaixo${app.action === 'direto' ? '; o clique copia direto' : ''}</td>`;
         let txt = '';
