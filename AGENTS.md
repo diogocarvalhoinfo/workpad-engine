@@ -67,6 +67,7 @@ Toda mudança no `workpad-engine.html` preserva os marcadores do Quine e passa n
 
 - Passe todo dado do usuário por `escapeHTML()` antes de um `innerHTML`: o nome e o link de um app, o template e o conteúdo colado. Um texto colado pode trazer HTML de um cliente. (D-0008)
 - Passe o conteúdo do modal de texto pelo `sanitizeHTMLToString()` antes do Base64, no editor e no export. (D-0009)
+- Passe um texto formatado pelo `normalizeHTML()` ao colar, ao abrir no editor, ao aplicar e ao mostrar, e copie as linhas do `textLines()`. Não guarde nem copie o HTML como ele chega: os parágrafos e as quebras de linha saem com espaços diferentes onde o texto é colado. (D-0051)
 
 ### Campos do Visual Builder
 
@@ -245,6 +246,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0046:** "Trocar ícone" dá "Padrão do tipo" e 16 ícones do Lucide 1.47.0, para qualquer tipo, e o escolhido tem o anel da cor escolhida do capture-engine. O `TOKEN_APP_n_ICON` guarda a constante do ícone, e a configuração, a chave. O globo deixa de ser fixo no 1.º lugar. Os atalhos de fábrica ganham os ícones do protótipo, e o "Arquivo" passa a "Arquivo morto". O ícone saía só do tipo, e quatro atalhos de fábrica tinham o mesmo desenho. Custo: cerca de 6 KB. Origem: o dono, em 2 e 15 de dezembro de 2026.
   - Substitui em parte a D-0041, no nome e nos ícones dos atalhos de fábrica.
 - **D-0047:** o tipo "Oculto" sai da edição de um atalho, como o "Nova sessão" saiu (D-0037): o "Eliminar" (D-0042) faz o que ele fazia. Um atalho oculto de uma cópia antiga continua escondido, aparece no modo admin e mostra o tipo só para ele. O valor `'vazio'` fica (D-0009), porque é também o do lugar vazio. Custo: nenhum. Origem: o dono, em 2 e 15 de dezembro de 2026.
+- **D-0051:** as linhas de um texto formatado ficam iguais. Cada linha é um parágrafo sem espaço em cima e embaixo, no editor, no "Visualizar" e na cópia, e a linha em branco fica. A normalização vale ao colar, ao aplicar e ao mostrar, também para o texto de uma cópia antiga; listas, `<pre>` e tabelas ficam inteiras. O texto misturava parágrafos, que o destino afasta, e quebras, que ele junta. Escolha: a forma A entre 3, medida no Word. Custo: some o espaço entre parágrafos posto de propósito. Origem: o dono, em 19 de dezembro de 2026.
 - **D-0050:** "Visualizar" mostra o texto, o endereço ou o caminho de um atalho, para ler e copiar, também fora do modo admin e na "Lite". É a tela do texto de hoje, com "Abrir" em um link e "Editar" só no modo admin, que abre o painel. Quem usa a "Lite" não tinha como ver um caminho antes de copiá-lo. Custo: o menu sai do bloco `ADMIN_JS` para o núcleo. Origem: o dono, em 15 de dezembro de 2026.
   - Substitui em parte a D-0031: a "Lite" tem o menu do atalho.
 

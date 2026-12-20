@@ -1724,7 +1724,7 @@
     margin-top: calc(var(--spacing) * 1);
   }
   .rich-text-content li { margin-bottom: calc(var(--spacing) * 1); }
-  .rich-text-content p { margin-bottom: calc(var(--spacing) * 2.5); }
+  .rich-text-content p { margin: 0; } /* every line the same, in the editor and in the view, as in the copy (D-0051) */
   .rich-text-content p:last-child, .rich-text-content ul:last-child, .rich-text-content ol:last-child { margin-bottom: 0; }
 
   .rich-text-content a {
@@ -4641,6 +4641,72 @@
     return box.innerHTML;
   }
 
+  // The lines of a text (D-0051): every line a paragraph with no space around it, so the editor, the view and the place
+  // where the text is pasted keep the same distance between all lines. A line from a paragraph, a <div> or a <br> is the
+  // same, and a blank line stays as one empty line. A list, a <pre>, a table, a quote and a rule stay whole, without the
+  // space above and below. A bold or a colour around a line break goes on both lines.
+  const LINE_BLOCKS = ['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI'];
+  const WHOLE_BLOCKS = ['UL', 'OL', 'PRE', 'TABLE', 'BLOCKQUOTE', 'HR'];
+  function textLines(root) {
+    const lines = [];
+    let html = '', text = '';
+    const flush = force => {
+      if (force || text.replace(/\u00a0/g, ' ').trim() || html.includes('<img')) lines.push({ html: html.trim(), text: text.trim() });
+      html = '';
+      text = '';
+    };
+    const walk = (node, open, close) => {
+      for (const n of Array.from(node.childNodes)) {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const t = n.nodeValue.replace(/\s+/g, ' ');
+          if (t) { html += open + escapeHTML(t) + close; text += t; }
+          continue;
+        }
+        if (n.nodeType !== Node.ELEMENT_NODE) continue;
+        const tag = n.tagName;
+        if (tag === 'BR') { flush(true); continue; }
+        if (WHOLE_BLOCKS.includes(tag)) {
+          flush(false);
+          const whole = n.cloneNode(true);
+          whole.style.marginTop = '0';
+          whole.style.marginBottom = '0';
+          lines.push({ html: whole.outerHTML, text: n.textContent.replace(/\u00a0/g, ' '), whole: true });
+          continue;
+        }
+        if (LINE_BLOCKS.includes(tag)) {
+          flush(false);
+          if (!n.textContent.replace(/[\s\u00a0]/g, '') && !n.querySelector('img')) {
+            if (/\u00a0/.test(n.textContent) || n.querySelector('br')) lines.push({ html: '', text: '' }); // a line left blank on purpose
+            continue;
+          }
+          walk(n, open, close);
+          flush(false);
+          continue;
+        }
+        if (n.querySelector('br, p, div')) {
+          const shell = n.cloneNode(false).outerHTML, cut = shell.lastIndexOf('</');
+          walk(n, open + shell.slice(0, cut), shell.slice(cut) + close);
+          continue;
+        }
+        html += open + n.outerHTML + close;
+        text += n.textContent;
+      }
+    };
+    walk(root, '', '');
+    flush(false);
+    while (lines.length && !lines[lines.length - 1].html && !lines[lines.length - 1].whole) lines.pop();
+    return lines;
+  }
+  // The HTML of the lines: an empty line as <br> in the editor and as &nbsp; in the copy, which a pasted <br> may lose
+  function linesHTML(lines, forCopy) {
+    return lines.map(l => l.whole ? l.html : `<p style="margin:0">${l.html || (forCopy ? '&nbsp;' : '<br>')}</p>`).join('');
+  }
+  function normalizeHTML(html) {
+    const box = document.createElement('div');
+    box.appendChild(sanitizeHTML(html));
+    return linesHTML(textLines(box), false);
+  }
+
   // The view of a shortcut: the formatted text, or the address or the path as plain text (rulesPlain), which the copy
   // button copies alone. Abrir shows only for a link with an address, and Editar only in the admin mode (D-0050)
   let rulesPlain = null;
@@ -4660,7 +4726,7 @@
   window.showModalText = function(encodedContent, titulo, index) {
     const rTitle = $('rules-title');
     if (rTitle) rTitle.textContent = titulo || 'Informação';
-    if (rulesContentEl) { rulesContentEl.replaceChildren(sanitizeHTML(decodeModalContent(encodedContent))); rulesContentEl.style.whiteSpace = 'normal'; }
+    if (rulesContentEl) { rulesContentEl.replaceChildren(sanitizeHTML(normalizeHTML(decodeModalContent(encodedContent)))); rulesContentEl.style.whiteSpace = 'normal'; }
     rulesPlain = null;
     rulesActions('Copiar Conteúdo', '', index);
     $('view-apps').classList.remove('active'); $('view-rules').classList.add('active');
@@ -4690,8 +4756,10 @@
   window.copyModalContent = function() {
     const modalBody = $('rules-content');
     if (!modalBody) return;
-    const htmlContent = modalBody.innerHTML;
-    const plainText = modalBody.innerText;
+    // the lines as the view shows them (D-0051): the innerText would put a blank line between the paragraphs
+    const lines = textLines(modalBody);
+    const htmlContent = linesHTML(lines, true);
+    const plainText = lines.map(l => l.text).join('\n');
     const btn = $('btn-copy-modal');
     const doFeedback = () => {
       if (btn) {
@@ -5047,6 +5115,16 @@
           break;
         }
       }
+      if (e.defaultPrevented) return;
+      // a pasted text enters with its lines kept even (D-0051): the HTML of the page or of the program it came from, or
+      // the plain text line by line; the browser would keep the paragraphs and the breaks of the source as they are
+      const data = e.clipboardData;
+      const html = data.getData('text/html');
+      const plain = data.getData('text/plain');
+      if (!html && !plain) return;
+      e.preventDefault();
+      document.execCommand('insertHTML', false, html ? normalizeHTML(html)
+        : plain.split(/\r?\n/).map(l => `<p style="margin:0">${escapeHTML(l) || '<br>'}</p>`).join(''));
     });
   }
 
@@ -5356,7 +5434,7 @@
     if (chipToSelect) chipToSelect.checked = true;
     const editor = $('admin-modal-texto-editor');
     if (editor) {
-      editor.replaceChildren(sanitizeHTML(decodeModalContent(appModalTexts[index] || app.modalText || '')));
+      editor.replaceChildren(sanitizeHTML(normalizeHTML(decodeModalContent(appModalTexts[index] || app.modalText || ''))));
     }
     syncAdminTypeUI();
     updatePreviewText();
@@ -5398,7 +5476,7 @@
       const checkedChip = document.querySelector('input[name="app_tipo_edit"]:checked');
       const newTipo = checkedChip ? checkedChip.value : app.type; // no chip checked: the type stays
       const editorEl = $('admin-modal-texto-editor');
-      const rawHTML = editorEl ? editorEl.innerHTML : '';
+      const rawHTML = editorEl ? normalizeHTML(editorEl.innerHTML) : ''; // the lines kept even (D-0051)
       // only the state of the saved type stays: the text of a link and the address of a text are dropped (F-0068)
       const newModalText = newTipo === 'modal_texto' && rawHTML ? btoa(unescape(encodeURIComponent(rawHTML))) : '';
       const keptLink = newTipo === 'link' || newTipo === 'copiar' ? newLink : '';
